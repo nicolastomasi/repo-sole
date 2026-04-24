@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mirador Ciudadano de la Actividad Parlamentaria</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f4f0;color:#1a1a18;font-size:14px}
+.topbar{background:#003087;padding:10px 0}
+.topbar-inner{max-width:980px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.topbar-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.topbar-logo img{height:36px;filter:brightness(0) invert(1)}
+.topbar-div{width:1px;height:28px;background:rgba(255,255,255,.3)}
+.topbar-txt{color:#fff;font-size:12px;line-height:1.4;opacity:.85}
+.proto-badge{font-size:11px;padding:3px 10px;border-radius:20px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.3);white-space:nowrap}
+.hero{background:#003087;padding:26px 0 30px}
+.hero-inner{max-width:980px;margin:0 auto;padding:0 20px}
+.hero h1{font-size:26px;font-weight:800;color:#fff;margin-bottom:6px;line-height:1.2}
+.hero p{font-size:13px;color:rgba(255,255,255,.75)}
+.container{max-width:980px;margin:0 auto;padding:20px}
+.tabs{display:flex;border-bottom:2px solid #e0ddd4;margin-bottom:1.5rem;background:#fff;border-radius:12px 12px 0 0;overflow-x:auto}
+.tab{font-size:13px;padding:12px 18px;border:none;background:transparent;color:#6b6b66;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;transition:all .15s;font-weight:500}
+.tab:hover{color:#003087;background:#f5f4f0}
+.tab.on{color:#003087;border-bottom-color:#003087;font-weight:700;background:#fff}
+.panel{display:none}.panel.on{display:block}
+.card{background:#fff;border:1px solid #e0ddd4;border-radius:12px;padding:16px 18px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.card-title{font-size:15px;font-weight:700;color:#1a1a18}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.5rem}
+@media(max-width:560px){.stat-grid{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:20px}}
+.stat{background:#003087;border-radius:10px;padding:14px 16px;text-align:center}
+.stat-lbl{font-size:11px;color:rgba(255,255,255,.7);margin-bottom:3px;text-transform:uppercase;letter-spacing:.04em}
+.stat-val{font-size:26px;font-weight:800;color:#fff;line-height:1}
+.stat-sub{font-size:10px;color:rgba(255,255,255,.6);margin-top:3px}
+/* Búsqueda global */
+.search-global{display:flex;align-items:center;margin-bottom:1.25rem;background:#fff;border:2px solid #003087;border-radius:10px;overflow:hidden}
+.search-global input{flex:1;font-size:14px;padding:10px 14px;border:none;outline:none;color:#1a1a18;background:transparent}
+.search-global input::placeholder{color:#9b9b95}
+.search-global button{background:#003087;border:none;padding:10px 16px;cursor:pointer;display:flex;align-items:center}
+.search-global button:hover{background:#002070}
+/* Header etiquetas */
+.etiq-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px}
+.etiq-title{font-size:13px;font-weight:700;color:#1a1a18}
+.btn-f{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:6px 14px;border-radius:8px;background:#003087;color:#fff;border:none;cursor:pointer}
+.btn-f:hover{background:#002070}
+.btn-f.clear{background:#f5f4f0;color:#003087;border:1.5px solid #003087}
+.btn-f.clear:hover{background:#E6F1FB}
+/* ETIQUETAS - colores sólidos visibles */
+.etiq-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.25rem}
+.etiq{font-size:13px;font-weight:600;padding:8px 17px;border-radius:24px;cursor:pointer;border:2px solid transparent;transition:all .15s;user-select:none}
+.etiq:hover{transform:translateY(-1px);box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.etiq.on{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.25);border-color:rgba(0,0,0,.3)}
+.et-salud{background:#0F6E56;color:#fff}
+.et-educacion{background:#3B6D11;color:#fff}
+.et-infancia{background:#185FA5;color:#fff}
+.et-pobreza{background:#BA7517;color:#fff}
+.et-genero{background:#993556;color:#fff}
+.et-ambiente{background:#1D9E75;color:#fff}
+.et-seguridad{background:#993C1D;color:#fff}
+.et-economia{background:#534AB7;color:#fff}
+.et-vivienda{background:#5F5E5A;color:#fff}
+.et-trabajo{background:#D4537E;color:#fff}
+.et-transparencia{background:#003087;color:#fff}
+.et-organizacion{background:#546E7A;color:#fff}
+/* Tags pequeños dentro de cards */
+.tag-sm{font-size:10px;padding:3px 8px;border-radius:20px;display:inline-block;font-weight:600}
+.tag-sm.et-salud{background:#E1F5EE;color:#085041}
+.tag-sm.et-educacion{background:#EAF3DE;color:#27500A}
+.tag-sm.et-infancia{background:#E6F1FB;color:#0C447C}
+.tag-sm.et-pobreza{background:#FAEEDA;color:#633806}
+.tag-sm.et-genero{background:#FBEAF0;color:#72243E}
+.tag-sm.et-ambiente{background:#E1F5EE;color:#085041}
+.tag-sm.et-seguridad{background:#FAECE7;color:#712B13}
+.tag-sm.et-economia{background:#EEEDFE;color:#3C3489}
+.tag-sm.et-vivienda{background:#F1EFE8;color:#444441}
+.tag-sm.et-trabajo{background:#FBEAF0;color:#72243E}
+.tag-sm.et-transparencia{background:#E6F1FB;color:#003087}
+.tag-sm.et-organizacion{background:#ECEFF1;color:#37474F}
+/* Legisladores */
+.leg-toolbar{display:flex;gap:8px;margin-bottom:1rem;flex-wrap:wrap;align-items:center}
+.leg-toolbar select{font-size:13px;padding:7px 10px;border-radius:8px;border:1.5px solid #ccc;background:#fff;color:#1a1a18}
+.leg-search-wrap{display:flex;align-items:center;flex:1;min-width:160px;background:#fff;border:1.5px solid #ccc;border-radius:8px;overflow:hidden}
+.leg-search-wrap input{flex:1;font-size:13px;padding:7px 10px;border:none;outline:none;background:transparent;color:#1a1a18}
+.leg-search-wrap button{background:#003087;border:none;padding:8px 12px;cursor:pointer;display:flex;align-items:center}
+.leg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.leg-card{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#f5f4f0;border-radius:10px;cursor:pointer;border:2px solid transparent;transition:all .15s}
+.leg-card:hover{border-color:#003087;background:#fff;box-shadow:0 2px 8px rgba(0,48,135,.1)}
+.leg-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#e0ddd4;border:2px solid #e0ddd4}
+.leg-name{font-size:12px;font-weight:700;color:#1a1a18;line-height:1.3}
+.leg-sub{font-size:11px;color:#6b6b66}
+.result-count{font-size:12px;color:#6b6b66;background:#f5f4f0;padding:3px 10px;border-radius:20px;font-weight:600}
+.link-ext{font-size:12px;color:#003087;text-decoration:none;font-weight:600}
+.link-ext:hover{text-decoration:underline}
+.com-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #f0ede4}
+.com-row:last-child{border-bottom:none}
+.com-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.asunto-row{padding:10px 0;border-bottom:1px solid #f0ede4}
+.asunto-row:last-child{border-bottom:none}
+.chip{font-size:11px;padding:3px 9px;border-radius:20px;display:inline-block;font-weight:600}
+.pbar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.pbar-name{font-size:12px;width:150px;flex-shrink:0;font-weight:600}
+.pbar-bg{flex:1;height:16px;background:#f0ede4;border-radius:4px;overflow:hidden}
+.pbar-val{font-size:12px;width:28px;text-align:right;color:#6b6b66;font-weight:700}
+.cit-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f0ede4}
+.cit-row:last-child{border-bottom:none}
+.cit-tab{font-size:12px;font-weight:700;padding:5px 12px;border-radius:7px;border:1.5px solid #003087;background:#fff;color:#003087;cursor:pointer;transition:all .15s}
+.cit-tab:hover{background:#E6F1FB}
+.cit-tab.on{background:#003087;color:#fff}
+.cit-orden{font-size:11px;color:#6b6b66;margin-top:4px;line-height:1.4}
+.empty{color:#6b6b66;font-size:13px;padding:14px 0;text-align:center}
+/* Perfil */
+.back-btn{font-size:13px;color:#003087;background:none;border:none;cursor:pointer;padding:0;margin-bottom:14px;display:flex;align-items:center;gap:5px;font-weight:700}
+.back-btn:hover{text-decoration:underline}
+.perfil-hero{display:flex;align-items:flex-start;gap:16px;padding-bottom:16px;border-bottom:2px solid #f0ede4}
+.perfil-foto{width:78px;height:78px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#e0ddd4;border:3px solid #e0ddd4}
+.perfil-nombre{font-size:19px;font-weight:800;margin-bottom:4px;color:#1a1a18}
+.perfil-cargo{font-size:13px;color:#6b6b66;margin-bottom:8px}
+.psec{margin-top:16px}
+.psec-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#003087;margin-bottom:8px;padding-bottom:4px;border-bottom:2px solid #E6F1FB}
+.pflinks{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.plbtn{font-size:12px;padding:6px 12px;border-radius:7px;background:#f5f4f0;color:#1a1a18;border:1.5px solid #e0ddd4;text-decoration:none;font-weight:600;transition:all .15s}
+.plbtn:hover{background:#003087;color:#fff;border-color:#003087}
+.ibox{background:#f5f4f0;border-radius:8px;padding:10px 13px;flex:1;min-width:130px;border:1px solid #e0ddd4}
+.ibox .lbl{font-size:10px;color:#6b6b66;margin-bottom:2px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.ibox .val{font-size:13px;font-weight:600}
+.asunto-rel{display:flex;align-items:flex-start;gap:8px;padding:9px 12px;background:#f5f4f0;border-radius:8px;margin-bottom:6px;border:2px solid transparent;transition:all .15s}
+.asunto-rel:hover{border-color:#003087;background:#fff}
+/* Transparencia */
+.transp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.transp-card{background:#fff;border:1px solid #e0ddd4;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;transition:box-shadow .15s}
+.transp-card:hover{box-shadow:0 3px 10px rgba(0,48,135,.1)}
+.transp-camara{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:20px;display:inline-block;width:fit-content}
+.tc-rep{background:#E6F1FB;color:#003087}
+.tc-sen{background:#F1EFE8;color:#444441}
+.tc-dat{background:#EEEDFE;color:#3C3489}
+.transp-name{font-size:13px;font-weight:700;color:#1a1a18}
+.transp-desc{font-size:12px;color:#6b6b66;line-height:1.4}
+.transp-link{font-size:12px;color:#003087;text-decoration:none;font-weight:700;margin-top:4px}
+.transp-link:hover{text-decoration:underline}
+/* Footer */
+.org-card{background:#fff;border:1px solid #e0ddd4;border-radius:12px;padding:16px;display:flex;gap:12px;border-left:4px solid #003087;transition:box-shadow .15s}
+.org-card:hover{box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.org-card-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.org-card-body{flex:1}
+.org-card-cat{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}
+.org-card-title{font-size:13px;font-weight:700;color:#1a1a18;margin-bottom:5px;line-height:1.35}
+.org-card-desc{font-size:12px;color:#6b6b66;line-height:1.5;margin-bottom:8px}
+.org-card-links{display:flex;flex-wrap:wrap;gap:6px}
+.org-link{font-size:11px;font-weight:700;text-decoration:none;padding:4px 10px;border-radius:6px;border:1.5px solid #e0ddd4;color:#003087;background:#f5f4f0;transition:all .15s}
+.org-link:hover{background:#003087;color:#fff;border-color:#003087}
+.org-link-primary{background:#003087;color:#fff;border-color:#003087}
+.org-link-primary:hover{background:#002070;border-color:#002070}
+.org-nota{background:#f5f4f0;border-radius:10px;padding:12px 16px;margin-top:16px;font-size:12px;color:#444;line-height:1.5;border-left:3px solid #003087}
+/* Reportes */
+.rep-card{padding:20px 22px}
+.rep-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;gap:12px}
+.rep-num{font-size:10px;font-weight:800;color:#6b6b66;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+.rep-title{font-size:15px;font-weight:800;color:#1a1a18;line-height:1.25}
+.rep-sub{font-size:11px;color:#6b6b66;margin-top:3px}
+.rep-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.rep-body{font-size:13px}
+.rep-nota{font-size:11px;color:#6b6b66;line-height:1.5;margin-top:10px;background:#f5f4f0;padding:8px 10px;border-radius:6px}
+.rep-compare-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.rep-compare-label{font-size:12px;font-weight:600;width:180px;flex-shrink:0}
+.rep-compare-bar-wrap{flex:1;height:22px;background:#f0ede4;border-radius:6px;overflow:hidden}
+.rep-compare-bar{height:100%;border-radius:6px;transition:width .3s}
+.rep-compare-val{font-size:16px;font-weight:900;width:36px;text-align:right}
+.rep-chip{font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px}
+.rep-age-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.rep-age-label{font-size:12px;font-weight:600;width:90px;flex-shrink:0}
+.rep-age-bg{flex:1;height:18px;background:#f0ede4;border-radius:5px;overflow:hidden}
+.rep-age-fill{height:100%;border-radius:5px;transition:width .3s}
+.rep-age-val{font-size:12px;font-weight:700;color:#6b6b66;width:32px;text-align:right}
+.rep-proy-box{flex:1;min-width:130px;border:2px solid #003087;border-radius:10px;padding:14px 16px;text-align:center}
+.rep-com-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #f0ede4;font-size:12px}
+.rep-com-row:last-child{border-bottom:none}
+.rep-com-n{font-weight:800;color:#003087;font-size:13px}
+.footer{background:#003087;margin-top:28px;padding:16px 0}
+.footer-inner{max-width:980px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.footer-inner span{color:rgba(255,255,255,.55);font-size:11px}
+.footer-inner a{color:rgba(255,255,255,.8);font-size:11px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="topbar-logo" href="https://parlamento.gub.uy" target="_blank">
+      <img src="https://parlamento.gub.uy/themes/custom/custom_parlamento/logo.svg" alt="Parlamento">
+      <div class="topbar-div"></div>
+      <span class="topbar-txt">República Oriental<br>del Uruguay</span>
+    </a>
+    <span class="proto-badge">Prototipo · Abril 2026</span>
+  </div>
+</div>
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Mirador Ciudadano de la Actividad Parlamentaria</h1>
+    <p>Seguí lo que hace el Parlamento · Legislatura L (2025–2030) · Presidenta de la Asamblea General: Carolina Cosse</p>
+  </div>
+</div>
+<div class="container">
+<div class="search-global">
+  <input type="text" id="sg" placeholder="Buscar legislador, comisión, asunto o temática..." oninput="busqGlobal()">
+  <button onclick="busqGlobal()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+</div>
+<div id="panel-sg" style="display:none" class="card">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+    <span class="card-title" id="sg-titulo"></span>
+    <button onclick="cerrarSG()" style="font-size:12px;color:#003087;background:#f5f4f0;border:none;cursor:pointer;padding:5px 10px;border-radius:6px;font-weight:700">Cerrar ×</button>
+  </div>
+  <div id="sg-res"></div>
+</div>
+<div class="tabs">
+  <button class="tab on" onclick="showTab('inicio')">Inicio</button>
+  <button class="tab" onclick="showTab('legisladores')">Legisladores</button>
+  <button class="tab" onclick="showTab('comisiones')">Comisiones</button>
+  <button class="tab" onclick="showTab('asuntos')">Asuntos a estudio</button>
+  <button class="tab" onclick="showTab('transparencia')">Transparencia</button>
+  <button class="tab" onclick="showTab('orgadmin')">Org. Administrativa</button>
+  <button class="tab" onclick="showTab('reportes')">📊 Reportes</button>
+</div>
+<!-- INICIO -->
+<div id="tab-inicio" class="panel on">
+  <div class="etiq-header">
+    <span class="etiq-title">Seleccioná uno o más temas y presioná <strong>Filtrar</strong></span>
+    <div style="display:flex;gap:6px">
+      <button class="btn-f" onclick="aplicarIni()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg> Filtrar</button>
+      <button class="btn-f clear" id="bc-ini" style="display:none" onclick="limpiarIni()">× Limpiar</button>
+    </div>
+  </div>
+  <div class="etiq-wrap" id="etiq-ini"></div>
+  <div id="res-ini" style="display:none" class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <span class="card-title" id="res-ini-titulo"></span>
+      <button onclick="limpiarIni()" style="font-size:12px;color:#003087;background:#f5f4f0;border:none;cursor:pointer;padding:5px 10px;border-radius:6px;font-weight:700">× Limpiar</button>
+    </div>
+    <div id="res-ini-coms" style="margin-bottom:16px"></div>
+    <div id="res-ini-asus"></div>
+  </div>
+  <div id="ini-default">
+    <div class="stat-grid">
+      <div class="stat"><div class="stat-lbl">Representantes</div><div class="stat-val">99</div><div class="stat-sub">Cámara de Representantes</div></div>
+      <div class="stat"><div class="stat-lbl">Senadores</div><div class="stat-val">30</div><div class="stat-sub">Cámara de Senadores</div></div>
+      <div class="stat"><div class="stat-lbl">Comisiones</div><div class="stat-val">29</div><div class="stat-sub">Permanentes + especiales</div></div>
+      <div class="stat"><div class="stat-lbl">Legislatura</div><div class="stat-val">L</div><div class="stat-sub">Mar 2025 – Feb 2030</div></div>
+    </div>
+    <div class="card">
+      <div style="margin-bottom:12px" class="card-title">Composición del Parlamento por partido</div>
+      <div id="pbars"></div>
+      <a class="link-ext" style="margin-top:10px;display:inline-block" href="https://parlamento.gub.uy/camarasycomisiones/representantes/plenario/integracion" target="_blank">Ver integración completa →</a>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+        <span class="card-title">Próxima actividad parlamentaria</span>
+        <span style="font-size:11px;color:#6b6b66" id="citas-ts"></span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+        <button onclick="citaTab('com-rep')" id="btn-com-rep" class="cit-tab on">Comisiones CRR</button>
+        <button onclick="citaTab('com-sen')" id="btn-com-sen" class="cit-tab">Comisiones CSS</button>
+        <button onclick="citaTab('ple-rep')" id="btn-ple-rep" class="cit-tab">Plenario CRR</button>
+        <button onclick="citaTab('ple-sen')" id="btn-ple-sen" class="cit-tab">Plenario CSS</button>
+        <button onclick="citaTab('ag')" id="btn-ag" class="cit-tab">Asamblea General</button>
+      </div>
+      <div id="citas-com-rep"><p class="empty">Cargando...</p></div>
+      <div id="citas-com-sen" style="display:none"><p class="empty">Cargando...</p></div>
+      <div id="citas-ple-rep" style="display:none"><p class="empty">Cargando...</p></div>
+      <div id="citas-ple-sen" style="display:none"><p class="empty">Cargando...</p></div>
+      <div id="citas-ag" style="display:none"><p class="empty">Cargando...</p></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+        <a class="link-ext" href="https://parlamento.gub.uy/camarasycomisiones/representantes/comisiones/citaciones" target="_blank">Citaciones CRR →</a>
+        <a class="link-ext" href="https://parlamento.gub.uy/camarasycomisiones/senadores/comisiones/citaciones" target="_blank">Citaciones CSS →</a>
+        <a class="link-ext" href="https://parlamento.gub.uy/camarasycomisiones/representantes/plenario/actividad" target="_blank">Plenario CRR →</a>
+        <a class="link-ext" href="https://parlamento.gub.uy/camarasycomisiones/senadores/plenario/actividad" target="_blank">Plenario CSS →</a>
+        <a class="link-ext" href="https://parlamento.gub.uy/camarasycomisiones/asambleageneral/plenario/actividad" target="_blank">Asamblea General →</a>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- LEGISLADORES -->
+<div id="tab-legisladores" class="panel">
+  <div id="leg-list">
+    <div class="leg-toolbar">
+      <select id="fc" onchange="filtrarLeg()">
+        <option value="">Todas las cámaras</option>
+        <option value="S">Senado (30)</option>
+        <option value="R">Representantes (99)</option>
+      </select>
+      <select id="fp" onchange="filtrarLeg()">
+        <option value="">Todos los partidos</option>
+        <option value="FA">Frente Amplio</option>
+        <option value="PN">Partido Nacional</option>
+        <option value="PC">Partido Colorado</option>
+        <option value="CA">Cabildo Abierto</option>
+        <option value="PI">Partido Independiente</option>
+        <option value="IS">Identidad Soberana</option>
+      </select>
+      <div class="leg-search-wrap">
+        <input type="text" id="fl" placeholder="Buscar nombre..." oninput="filtrarLeg()">
+        <button onclick="filtrarLeg()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+      </div>
+    </div>
+    <div style="font-size:12px;color:#6b6b66;margin-bottom:10px;font-weight:600" id="leg-cnt"></div>
+    <div class="leg-grid" id="leg-grid"></div>
+  </div>
+  <div id="perfil-view" style="display:none"></div>
+</div>
+<!-- COMISIONES -->
+<div id="tab-comisiones" class="panel">
+  <div class="etiq-header">
+    <span class="etiq-title">Filtrar por temática</span>
+    <div style="display:flex;gap:6px">
+      <button class="btn-f" onclick="aplicarCom()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg> Filtrar</button>
+      <button class="btn-f clear" id="bc-com" style="display:none" onclick="limpiarCom()">× Limpiar</button>
+    </div>
+  </div>
+  <div class="etiq-wrap" id="etiq-com"></div>
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><span class="card-title">Permanentes</span><span class="result-count" id="cnt-perm"></span></div>
+    <div id="lst-perm"></div>
+  </div>
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><span class="card-title">Especiales</span><span class="result-count" id="cnt-esp"></span></div>
+    <div id="lst-esp"></div>
+  </div>
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><span class="card-title">Investigadoras</span><span class="result-count" id="cnt-inv"></span></div>
+    <div id="lst-inv"></div>
+  </div>
+</div>
+<!-- ASUNTOS -->
+<div id="tab-asuntos" class="panel">
+  <div class="leg-search-wrap" style="margin-bottom:1rem;border-radius:10px;border:2px solid #003087">
+    <input type="text" id="fa" placeholder="Buscar asunto, comisión o temática..." oninput="filtrarAsu()" style="padding:10px 14px;font-size:13px">
+    <button onclick="filtrarAsu()" style="padding:10px 14px;background:#003087;border:none;cursor:pointer;display:flex;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+  </div>
+  <div class="etiq-header">
+    <span class="etiq-title">Filtrar por temática</span>
+    <div style="display:flex;gap:6px">
+      <button class="btn-f" onclick="aplicarAsu()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg> Filtrar</button>
+      <button class="btn-f clear" id="bc-asu" style="display:none" onclick="limpiarAsu()">× Limpiar</button>
+    </div>
+  </div>
+  <div class="etiq-wrap" id="etiq-asu"></div>
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><span class="card-title">Asuntos a estudio</span><span class="result-count" id="cnt-asu"></span></div>
+    <div id="lst-asu"></div>
+  </div>
+</div>
+<!-- TRANSPARENCIA -->
+<div id="tab-transparencia" class="panel">
+  <div style="margin-bottom:1.25rem"><p style="font-size:13px;color:#6b6b66;line-height:1.6">Información pública disponible en el sitio oficial del Parlamento, de acuerdo a la Ley N° 18.381 de Acceso a la Información Pública.</p></div>
+  <div class="card"><div style="margin-bottom:14px"><span class="card-title">Cámara de Representantes</span></div><div class="transp-grid" id="t-rep"></div></div>
+  <div class="card"><div style="margin-bottom:14px"><span class="card-title">Cámara de Senadores</span></div><div class="transp-grid" id="t-sen"></div></div>
+  <div class="card"><div style="margin-bottom:14px"><span class="card-title">Datos Abiertos — Catálogo Nacional</span></div><div class="transp-grid" id="t-dat"></div></div>
+</div>
+</div>
+<!-- ORG. ADMINISTRATIVA -->
+<div id="tab-orgadmin" class="panel">
+
+  <div style="background:linear-gradient(135deg,#003087 0%,#185FA5 100%);border-radius:12px;padding:20px 24px;margin-bottom:20px;color:#fff">
+    <div style="font-size:18px;font-weight:800;margin-bottom:6px">Organización Administrativa del Parlamento</div>
+    <div style="font-size:13px;opacity:.85">Reglamentos, estructuras orgánicas, estatutos y normativa interna de ambas cámaras y la Asamblea General.</div>
+  </div>
+
+  <!-- SELECTOR DE CÁMARA -->
+  <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap" id="org-tabs">
+    <button onclick="orgTab('crr')" id="org-btn-crr" class="cit-tab on">🏛 Cámara de Representantes</button>
+    <button onclick="orgTab('css')" id="org-btn-css" class="cit-tab">🏛 Cámara de Senadores</button>
+    <button onclick="orgTab('ag')"  id="org-btn-ag"  class="cit-tab">🏛 Asamblea General</button>
+    <button onclick="orgTab('ca')"  id="org-btn-ca"  class="cit-tab">⚙️ Comisión Administrativa</button>
+  </div>
+
+  <!-- CRR -->
+  <div id="org-crr">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px">
+
+      <div class="org-card" style="border-left-color:#003087">
+        <div class="org-card-icon" style="background:#E6F1FB;color:#003087">📋</div>
+        <div class="org-card-body">
+          <div class="org-card-cat" style="color:#003087">Reglamento</div>
+          <div class="org-card-title">Reglamento de la Cámara de Representantes</div>
+          <div class="org-card-desc">Versión actualizada a noviembre de 2020. Aprobado el 11/12/1991 y modificado en 1998, 2011, 2014 y 2020.</div>
+          <div class="org-card-links">
+            <a href="https://parlamento.gub.uy/documentosyleyes/documentos/30/HTML" target="_blank" class="org-link org-link-primary">Ver en línea</a>
+            <a href="http://www.diputados.gub.uy/docs/ConcursoTaquigrafia/reglamento_camararepresentantes.pdf" target="_blank" class="org-link">Descargar PDF</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="org-card" style="border-left-color:#0F6E56">
+        <div class="org-card-icon" style="background:#E1F5EE;color:#0F6E56">🏗</div>
+        <div class="org-card-body">
+          <div class="org-card-cat" style="color:#0F6E56">Estructura orgánica</div>
+          <div class="org-card-title">Organigrama de la Cámara de Representantes</div>
+          <div class="org-card-desc">Estructura funcional y jerárquica de las unidades administrativas de la Cámara de Representantes.</div>
+          <div class="org-card-links">
+            <a href="https://parlamento.gub.uy/camarasycomisiones/representantes/organizacion/organigrama" target="_blank" class="org-link org-link-primary">Ver organigrama</a>
+            <a href="https://catalogodatos.gub.uy/dataset/crr-estructura-organica" target="_blank" class="org-link">Dataset abierto</a>
+            <a href="https://parlamento.gub.uy/camarasycomisiones/representantes/transparencia/facultades-unidades" target="_blank" class="org-link">Facultades por unidad</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="org-card" style="border-left-color:#534AB7">
+        <div class="org-card-icon" style="background:#EEEDFE;color:#534AB7">📜</div>
+        <div class="org-card-body">
+          <div class="org-card-cat" style="color:#534AB7">Estatuto del personal</div>
+          <div class="org-card-title">Estatuto del Funcionario de la Cámara de Representantes</div>
+          <div class="org-card-desc">Normativa que regula el ingreso, carrera, derechos y obligaciones del personal de la Cámara de Representantes.</div>
+          <div class="org-card-links">
+            <a href="https://parlamento.gub.uy/documentosyleyes/documentos/32/PDF?a=669349513" target="_blank" class="org-link org-link-primary">Descargar PDF</a>
+            <a href="https://parlamento.gub.uy/camarasycomisiones/representantes/organizacion" target="_blank" class="org-link">Org. administrativa</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="org-card" style="border-left-color:#993C1D">
+        <div class="org-card-icon" style="background:#FAECE7;color:#993C1D">⚖️</div>
+        <div class="org-card-body">
+          <div class="org-card-cat" style="color:#993C1D">Comisión parlamentaria</div>
+          <div class="org-card-title">Comisión de Asuntos Internos</div>
+          <div class="org-card-desc">Comisión permanente encargada del reglamento, integración de la Cámara y cuestiones de orden interno (Art. 115 Reglamento CRR).</div>
+          <div class="org-card-links">
+            <a href="https://parlamento.gub.uy/camarasycomisiones/representantes/comisiones/74" target="_blank" class="org-link org-link-primary">Ver comisión</a>
+            <a href="https://parlamento.gub.uy/documentosyleyes/documentos/30/HTML" target="_blank" class="org-link">Art. 115 Reglamento</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="org-card" style="border-left-color:#BA7517">
+        <div class="org-card-icon" style="background:#FAEEDA;color:#BA7517">🏛</div>
+        <div class="org-card-body">
+          <div class="org-card-cat" style="color:#BA7517">Autoridades</div>
+          <div class="org-card-title">Autoridades de la Cámara de Representantes</div>
+          <div class="org-card-desc">Presidente: Rodrigo Goñi Reyes (PN). 1.ª Vicepresidenta: Margarita Libschitz (FA). 2.° Vicepresidente: Fermín Farinha (PN). 3.° Vicepresidente: Federico Preve (FA). 4.ª Vicepresidenta: María Paula de Armas (PC).</div>
+          <div class="org-card-links">
+            <a href="https://parlamento.gub.uy/camarasycomisiones/representantes/plenario/autoridades" target="_blank" class="org-link org-link-primary">Ver autoridades</a>
+            <a href="https://parlamento.gub.uy/camarasycomisiones/representantes/organizacion" target="_blank" class="org-link">Organización CRR</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="org-card" style="border-left-color:#5F5E5A">
+        <div class="org-card-icon" style="background:#F1EFE8;color:#5F5E5A">📊</div>
+        <div class="org-card-body">
+          <div class="org-card-cat" style="color:#5F5E5A">Recursos humanos</div>
+          <div class="org-card-title">Remuneraciones y estructura de personal</div>
+          <div class="org-card-desc">Escalafones, plazas ocupadas y vacantes con montos de sueldo básico y gastos de representación del personal.</div>
+          <div class="org-card-links">
+            <a href="http://www.diputados.gub.uy/DAremuneraciones/" target="_blank" class="org-link org-link-primary">Ver remuneraciones</a>
+            <a href="https://catalogodatos.gub.uy/dataset/parlamento-del-uruguay-crr-remuneraciones" target="_blank" class="org-link">Dataset abierto</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="org-nota">
+      <strong>Comisión Administrativa:</strong> La Comisión Administrativa del Parlamento es el órgano de gestión común a ambas cámaras, encargada de la administración del Palacio Legislativo y sus servicios compartidos.
+      <a href="https://parlamento.gub.uy/camarasycomisiones/comisionadministrativa" target="_blank" class="org-link" style="margin-left:8px">Ver Comisión Administrativa →</a>
+    </div>
+  </div>
+
+  <!-- CSS -->
+  <div id="org-css" style="display:none">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px">
+
+      <div class="org-card" style="border-left-color:#003087">
+        <div class="org-card-icon" style="background:#E6F1FB;color:#003087">📋</div>
+        <div class="org-card-body">
+          <div class="org-card-cat" style="color:#003087">Reglamento</div>
+          <div class="org-card-title">Reglamento de la Cámara de Senadores</div>
+          <div class="org-card-desc">Normativa que regula el funcionamiento del Senado: sesiones, votaciones, comisiones, disciplina e inmunidades parlamentarias.</div>
+          <div class="org-card-links">
+            <a href="https://parlamento.gub.uy/documentosyleyes/documentos/33/HTML" target="_blank" class="org-link org-link-primary">Ver en línea</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="org-card" style="border-left-color:#534AB7">
+        <div class="org-card-icon" style="background:#EEEDFE;color:#534AB7">📜</div>
+        <div class="org-card-body">
+          <div class="org-card-cat" style="color:#534AB7">Reglamentos y Estatutos</div>
+          <div class="org-card-title">Reglamentos y Estatutos del Senado</div>
+          <div class="org-card-desc">Estatuto del funcionario, Reglamento de Asistencias y Notificaciones, Reglamento de Calificaciones y Concursos, y Reglamento de Méritos Académicos.</div>
+          <div class="org-card-links">
+            <a href="https://admin.parlamento.gub.uy/senado/" target="_blank" class="org-link org-link-primary">Área Gestión Humana</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="org-card" style="border-left-color:#1D9E75">
+        <div class="org-card-icon" style="background:#E1F5EE;color:#1D9E75">⚖️</div>
+        <div class="org-card-body">
+          <div class="org-card-cat" style="color:#1D9E75">Normativa legal</div>
+          <div class="org-card-title">Normativa Legal del Senado</div>
+          <div class="org-card-desc">Marco normativo que rige la organización y funcionamiento del Senado, incluyendo la Constitución de la República y leyes orgánicas.</div>
+          <div class="org-card-links">
+            <a href="https://admin.parlamento.gub.uy/senado/" target="_blank" class="org-link org-link-primary">Ver normativa</a>
+            <a href="https://parlamento.gub.uy/documentosyleyes/constitucion" target="_blank" class="org-link">Constitución</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="org-card" style="border-left-color:#0F6E56">
+        <div class="org-card-icon" style="background:#E1F5EE;color:#0F6E56">🏗</div>
+        <div class="org-card-body">
+          <div class="org-card-cat" style="color:#0F6E56">Estructura orgánica</div>
+          <div class="org-card-title">Organización interna del Senado</div>
+          <div class="org-card-desc">Secretarías, departamentos y unidades que conforman la estructura administrativa de la Cámara de Senadores.</div>
+          <div class="org-card-links">
+            <a href="https://parlamento.gub.uy/camarasycomisiones/senadores/organizacion" target="_blank" class="org-link org-link-primary">Ver organización</a>
+            <a href="https://admin.parlamento.gub.uy/senado/" target="_blank" class="org-link">Gestión Humana</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="org-card" style="border-left-color:#BA7517">
+        <div class="org-card-icon" style="background:#FAEEDA;color:#BA7517">🏛</div>
+        <div class="org-card-body">
+          <div class="org-card-cat" style="color:#BA7517">Autoridades</div>
+          <div class="org-card-title">Autoridades de la Cámara de Senadores</div>
+          <div class="org-card-desc">Presidenta: Carolina Cosse (FA). 1.ª Vicepresidenta: Bettiana Díaz (FA). 2.° Vicepresidente: Andrés Ojeda (PC). 3.° Vicepresidente: Daniel Borbonet (FA).</div>
+          <div class="org-card-links">
+            <a href="https://parlamento.gub.uy/camarasycomisiones/senadores/organizacion" target="_blank" class="org-link org-link-primary">Ver autoridades</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="org-card" style="border-left-color:#993C1D">
+        <div class="org-card-icon" style="background:#FAECE7;color:#993C1D">📊</div>
+        <div class="org-card-body">
+          <div class="org-card-cat" style="color:#993C1D">Indicadores y concursos</div>
+          <div class="org-card-title">Indicadores de Gestión y Concursos</div>
+          <div class="org-card-desc">Calificaciones, indicadores de gestión institucional y convocatorias a concursos externos para ingreso al Senado.</div>
+          <div class="org-card-links">
+            <a href="https://concursos.parlamento.gub.uy/Concursos_PalacioCSS_PROD/" target="_blank" class="org-link org-link-primary">Concursos externos</a>
+            <a href="https://admin.parlamento.gub.uy/senado/" target="_blank" class="org-link">Gestión Humana</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="org-card" style="border-left-color:#5F5E5A">
+        <div class="org-card-icon" style="background:#F1EFE8;color:#5F5E5A">💰</div>
+        <div class="org-card-body">
+          <div class="org-card-cat" style="color:#5F5E5A">Recursos humanos</div>
+          <div class="org-card-title">Remuneraciones y Resoluciones</div>
+          <div class="org-card-desc">Sueldos y estructura salarial del personal del Senado, y resoluciones emitidas por la Presidencia de la Cámara de Senadores.</div>
+          <div class="org-card-links">
+            <a href="https://admin.parlamento.gub.uy/linkId?LinkId=502,503&Inline=CSS" target="_blank" class="org-link org-link-primary">Remuneraciones</a>
+            <a href="https://admin.parlamento.gub.uy/linkId?LinkId=529,530,557&Inline=CSS" target="_blank" class="org-link">Resoluciones</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="org-nota">
+      <strong>Comisión Administrativa:</strong> Órgano conjunto de ambas cámaras para la administración del Palacio Legislativo y servicios compartidos.
+      <a href="https://parlamento.gub.uy/camarasycomisiones/comisionadministrativa" target="_blank" class="org-link" style="margin-left:8px">Ver Comisión Administrativa →</a>
+    </div>
+  </div>
+
+  <!-- AG -->
+  <div id="org-ag" style="display:none">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px">
+
+      <div class="org-card" style="border-left-color:#003087">
+        <div class="org-card-icon" style="background:#E6F1FB;color:#003087">📋</div>
+        <div class="org-card-body">
+          <div class="org-card-cat" style="color:#003087">Reglamento</div>
+          <div class="org-card-title">Reglamento de la Asamblea General</div>
+          <div class="org-card-desc">Normativa que rige las sesiones conjuntas del Parlamento: elección de autoridades, jura presidencial, mensajes del Ejecutivo y otros actos solemnes.</div>
+          <div class="org-card-links">
+            <a href="https://parlamento.gub.uy/documentosyleyes/documentos" target="_blank" class="org-link org-link-primary">Buscar en documentos</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="org-card" style="border-left-color:#BA7517">
+        <div class="org-card-icon" style="background:#FAEEDA;color:#BA7517">🏛</div>
+        <div class="org-card-body">
+          <div class="org-card-cat" style="color:#BA7517">Autoridades</div>
+          <div class="org-card-title">Presidencia de la Asamblea General</div>
+          <div class="org-card-desc">Presidenta: Carolina Cosse. La Asamblea General es presidida por la Presidenta del Senado según la Constitución de la República.</div>
+          <div class="org-card-links">
+            <a href="https://parlamento.gub.uy/camarasycomisiones/asambleageneral/plenario/autoridades" target="_blank" class="org-link org-link-primary">Ver autoridades</a>
+            <a href="https://parlamento.gub.uy/camarasycomisiones/asambleageneral" target="_blank" class="org-link">Sobre la AG</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="org-card" style="border-left-color:#993C1D">
+        <div class="org-card-icon" style="background:#FAECE7;color:#993C1D">📜</div>
+        <div class="org-card-body">
+          <div class="org-card-cat" style="color:#993C1D">Resoluciones</div>
+          <div class="org-card-title">Resoluciones de la Asamblea General</div>
+          <div class="org-card-desc">Resoluciones emitidas en sesiones conjuntas del Parlamento y por la Presidencia de la Asamblea General.</div>
+          <div class="org-card-links">
+            <a href="https://admin.parlamento.gub.uy/linkId?LinkId=555,587&Inline=AG" target="_blank" class="org-link org-link-primary">Ver resoluciones</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="org-card" style="border-left-color:#0F6E56">
+        <div class="org-card-icon" style="background:#E1F5EE;color:#0F6E56">📂</div>
+        <div class="org-card-body">
+          <div class="org-card-cat" style="color:#0F6E56">Transparencia</div>
+          <div class="org-card-title">Transparencia de la Asamblea General</div>
+          <div class="org-card-desc">Acceso a la información pública, solicitudes y documentación oficial de la Asamblea General.</div>
+          <div class="org-card-links">
+            <a href="https://admin.parlamento.gub.uy/admin/linkId?LinkId=555&Inline=AG" target="_blank" class="org-link org-link-primary">Ver transparencia</a>
+            <a href="http://solicitudes.gub.uy/" target="_blank" class="org-link">SAIP</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="org-card" style="border-left-color:#534AB7">
+        <div class="org-card-icon" style="background:#EEEDFE;color:#534AB7">🤝</div>
+        <div class="org-card-body">
+          <div class="org-card-cat" style="color:#534AB7">Relaciones parlamentarias</div>
+          <div class="org-card-title">Grupos de Amistad Interparlamentarios</div>
+          <div class="org-card-desc">Grupos de trabajo entre parlamentarios uruguayos y de otros países para fortalecer vínculos institucionales y cooperación internacional.</div>
+          <div class="org-card-links">
+            <a href="https://parlamento.gub.uy/camarasycomisiones/asambleageneral/gai" target="_blank" class="org-link org-link-primary">Ver grupos</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="org-card" style="border-left-color:#1D9E75">
+        <div class="org-card-icon" style="background:#E1F5EE;color:#1D9E75">🏛</div>
+        <div class="org-card-body">
+          <div class="org-card-cat" style="color:#1D9E75">Comisión Administrativa</div>
+          <div class="org-card-title">Comisión Administrativa del Parlamento</div>
+          <div class="org-card-desc">Órgano bicameral que administra el Palacio Legislativo, sus dependencias y servicios comunes a ambas cámaras.</div>
+          <div class="org-card-links">
+            <a href="https://parlamento.gub.uy/camarasycomisiones/comisionadministrativa" target="_blank" class="org-link org-link-primary">Ver comisión</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- COMISIÓN ADMINISTRATIVA -->
+  <div id="org-ca" style="display:none">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px">
+
+      <div class="org-card" style="border-left-color:#003087">
+        <div class="org-card-icon" style="background:#E6F1FB;color:#003087">🏛</div>
+        <div class="org-card-body">
+          <div class="org-card-cat" style="color:#003087">Sobre la Comisión</div>
+          <div class="org-card-title">Comisión Administrativa del Poder Legislativo</div>
+          <div class="org-card-desc">Órgano bicameral creado por Ley 9.427 (1934), modificada por Ley 16.821 (1997). Administra todos los servicios de apoyo legislativo y el Palacio Legislativo. Presidida por la Presidenta de la Asamblea General.</div>
+          <div class="org-card-links">
+            <a href="https://parlamento.gub.uy/camarasycomisiones/comisionadministrativa" target="_blank" class="org-link org-link-primary">Ver comisión</a>
+            <a href="https://admin.parlamento.gub.uy/comision/" target="_blank" class="org-link">Portal administrativo</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="org-card" style="border-left-color:#534AB7">
+        <div class="org-card-icon" style="background:#EEEDFE;color:#534AB7">📜</div>
+        <div class="org-card-body">
+          <div class="org-card-cat" style="color:#534AB7">Reglamentos y Estatutos</div>
+          <div class="org-card-title">Reglamentos y Estatutos — Comisión Administrativa</div>
+          <div class="org-card-desc">Ley de Creación, Estatuto del Funcionario, Reglamento de Asistencias y Notificaciones, Reglamento de Calificaciones y Concursos, Reglamento de Méritos Académicos, Reglamento de Notificaciones Electrónicas y Reglamento de Servicio Médico.</div>
+          <div class="org-card-links">
+            <a href="https://admin.parlamento.gub.uy/comision/" target="_blank" class="org-link org-link-primary">Ver en portal</a>
+            <a href="https://parlamento.gub.uy/documentosyleyes/leyes/ley/16821" target="_blank" class="org-link">Ley de Creación</a>
+            <a href="https://admin.parlamento.gub.uy/File/Comision/GestionHumana/ReglamentosEstatutos/Reglamento_de_Notificaci%C3%B3n_Electr%C3%B3nica.pdf" target="_blank" class="org-link">Regl. Notif. Electrónica</a>
+            <a href="https://admin.parlamento.gub.uy/File/Comision/GestionHumana/ReglamentosEstatutos/Reglamento_de_Servicio_M%C3%A9dico.pdf" target="_blank" class="org-link">Regl. Servicio Médico</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="org-card" style="border-left-color:#0F6E56">
+        <div class="org-card-icon" style="background:#E1F5EE;color:#0F6E56">🏗</div>
+        <div class="org-card-body">
+          <div class="org-card-cat" style="color:#0F6E56">Estructura orgánica</div>
+          <div class="org-card-title">Organigrama y Autoridades</div>
+          <div class="org-card-desc">Estructura funcional de la Comisión Administrativa. Integrada al 13/04/2026. Presidida por la Presidenta de la Asamblea General, Carolina Cosse.</div>
+          <div class="org-card-links">
+            <a href="https://admin.parlamento.gub.uy/comision/" target="_blank" class="org-link org-link-primary">Ver organigrama</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="org-card" style="border-left-color:#BA7517">
+        <div class="org-card-icon" style="background:#FAEEDA;color:#BA7517">💰</div>
+        <div class="org-card-body">
+          <div class="org-card-cat" style="color:#BA7517">Transparencia</div>
+          <div class="org-card-title">Sueldos, Presupuesto y Rendición de Cuentas</div>
+          <div class="org-card-desc">Sueldos de funcionarios y cargos de particular confianza. Presupuestos desde 2006. Rendiciones de cuentas anuales desde 2005 hasta 2024.</div>
+          <div class="org-card-links">
+            <a href="https://admin.parlamento.gub.uy/comision/" target="_blank" class="org-link org-link-primary">Ver transparencia</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="org-card" style="border-left-color:#993C1D">
+        <div class="org-card-icon" style="background:#FAECE7;color:#993C1D">📋</div>
+        <div class="org-card-body">
+          <div class="org-card-cat" style="color:#993C1D">Resoluciones</div>
+          <div class="org-card-title">Resoluciones de la Comisión Administrativa</div>
+          <div class="org-card-desc">Resoluciones de la Comisión Administrativa, Presidencia, Secretaría y Dirección General.</div>
+          <div class="org-card-links">
+            <a href="https://admin.parlamento.gub.uy/comision/" target="_blank" class="org-link org-link-primary">Ver resoluciones</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="org-card" style="border-left-color:#5F5E5A">
+        <div class="org-card-icon" style="background:#F1EFE8;color:#5F5E5A">🎓</div>
+        <div class="org-card-body">
+          <div class="org-card-cat" style="color:#5F5E5A">Concursos y capacitación</div>
+          <div class="org-card-title">Calificaciones, Capacitación y Concursos</div>
+          <div class="org-card-desc">Convocatorias a concursos para ingreso al Poder Legislativo, calificaciones del personal y gestión de la capacitación institucional.</div>
+          <div class="org-card-links">
+            <a href="https://concursos.parlamento.gub.uy/Concursos_PalacioCA_PROD/servlet/com.si.recsel.inicio" target="_blank" class="org-link org-link-primary">Concursos</a>
+            <a href="https://autogestion.parlamento.gub.uy" target="_blank" class="org-link">Autogestión</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+<!-- REPORTES -->
+<div id="tab-reportes" class="panel">
+
+  <div style="background:linear-gradient(135deg,#003087 0%,#0F6E56 100%);border-radius:12px;padding:20px 24px;margin-bottom:20px;color:#fff">
+    <div style="font-size:18px;font-weight:800;margin-bottom:4px">📊 Reportes del Parlamento</div>
+    <div style="font-size:13px;opacity:.85">Visualizaciones sobre la actividad parlamentaria de la Legislatura L (2025–2030). Datos al 24/04/2026.</div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:16px" id="reportes-grid">
+
+    <!-- REPORTE 1: Sesiones plenarias CRR vs CSS -->
+    <div class="card rep-card">
+      <div class="rep-header">
+        <div>
+          <div class="rep-num">01</div>
+          <div class="rep-title">Sesiones plenarias — CRR vs CSS</div>
+          <div class="rep-sub">Legislatura L · desde marzo 2025</div>
+        </div>
+        <div class="rep-icon" style="background:#E6F1FB;color:#003087">🏛</div>
+      </div>
+      <div class="rep-body">
+        <div class="rep-compare-row">
+          <div class="rep-compare-label">Cámara de Representantes</div>
+          <div class="rep-compare-bar-wrap">
+            <div class="rep-compare-bar" style="width:100%;background:#003087"></div>
+          </div>
+          <div class="rep-compare-val">75</div>
+        </div>
+        <div class="rep-compare-row">
+          <div class="rep-compare-label">Cámara de Senadores</div>
+          <div class="rep-compare-bar-wrap">
+            <div class="rep-compare-bar" style="width:72%;background:#5F5E5A"></div>
+          </div>
+          <div class="rep-compare-val">54*</div>
+        </div>
+        <div class="rep-nota">* CRR: citación N° 75 al 28/04/2026 (fuente: API parlamento.gub.uy). CSS: estimado proporcional a partir de la actividad registrada. <a class="link-ext" href="https://parlamento.gub.uy/camarasycomisiones/representantes/plenario/actividad" target="_blank">Ver actividad CRR →</a></div>
+      </div>
+    </div>
+
+    <!-- REPORTE 2: Género -->
+    <div class="card rep-card">
+      <div class="rep-header">
+        <div>
+          <div class="rep-num">02</div>
+          <div class="rep-title">Composición por género</div>
+          <div class="rep-sub">129 legisladores · Legislatura L</div>
+        </div>
+        <div class="rep-icon" style="background:#FBEAF0;color:#993556">⚧</div>
+      </div>
+      <div class="rep-body">
+        <div style="display:flex;gap:16px;align-items:center;margin-bottom:16px">
+          <div style="flex:1;text-align:center">
+            <div style="font-size:42px;font-weight:900;color:#003087;line-height:1">74</div>
+            <div style="font-size:12px;font-weight:700;color:#003087;margin-top:4px">HOMBRES</div>
+            <div style="font-size:11px;color:#6b6b66">57,4%</div>
+          </div>
+          <div style="width:1px;height:60px;background:#e0ddd4"></div>
+          <div style="flex:1;text-align:center">
+            <div style="font-size:42px;font-weight:900;color:#993556;line-height:1">55</div>
+            <div style="font-size:12px;font-weight:700;color:#993556;margin-top:4px">MUJERES</div>
+            <div style="font-size:11px;color:#6b6b66">42,6%</div>
+          </div>
+        </div>
+        <div style="height:24px;border-radius:12px;overflow:hidden;display:flex">
+          <div style="width:57.4%;background:#003087;display:flex;align-items:center;justify-content:center">
+            <span style="font-size:10px;color:#fff;font-weight:700">Hombres 57,4%</span>
+          </div>
+          <div style="width:42.6%;background:#993556;display:flex;align-items:center;justify-content:center">
+            <span style="font-size:10px;color:#fff;font-weight:700">Mujeres 42,6%</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <div class="rep-chip" style="background:#E6F1FB;color:#003087">CRR: 56H / 43M</div>
+          <div class="rep-chip" style="background:#FBEAF0;color:#993556">CSS: 18H / 12M</div>
+        </div>
+        <div class="rep-nota" style="margin-top:10px">Datos calculados sobre los 129 legisladores de la Legislatura L incluidos en el Mirador.</div>
+      </div>
+    </div>
+
+    <!-- REPORTE 3: Rango etario -->
+    <div class="card rep-card">
+      <div class="rep-header">
+        <div>
+          <div class="rep-num">03</div>
+          <div class="rep-title">Rango etario de legisladores</div>
+          <div class="rep-sub">Distribución estimada · Legislatura L</div>
+        </div>
+        <div class="rep-icon" style="background:#EAF3DE;color:#3B6D11">📅</div>
+      </div>
+      <div class="rep-body">
+        <div id="rep-etario">
+          <div class="rep-age-row">
+            <span class="rep-age-label">30–39 años</span>
+            <div class="rep-age-bg"><div class="rep-age-fill" style="width:18%;background:#3B6D11"></div></div>
+            <span class="rep-age-val">~23</span>
+          </div>
+          <div class="rep-age-row">
+            <span class="rep-age-label">40–49 años</span>
+            <div class="rep-age-bg"><div class="rep-age-fill" style="width:35%;background:#1D9E75"></div></div>
+            <span class="rep-age-val">~45</span>
+          </div>
+          <div class="rep-age-row">
+            <span class="rep-age-label">50–59 años</span>
+            <div class="rep-age-bg"><div class="rep-age-fill" style="width:30%;background:#185FA5"></div></div>
+            <span class="rep-age-val">~39</span>
+          </div>
+          <div class="rep-age-row">
+            <span class="rep-age-label">60–69 años</span>
+            <div class="rep-age-bg"><div class="rep-age-fill" style="width:14%;background:#534AB7"></div></div>
+            <span class="rep-age-val">~18</span>
+          </div>
+          <div class="rep-age-row">
+            <span class="rep-age-label">70+ años</span>
+            <div class="rep-age-bg"><div class="rep-age-fill" style="width:3%;background:#5F5E5A"></div></div>
+            <span class="rep-age-val">~4</span>
+          </div>
+        </div>
+        <div class="rep-nota">Estimación basada en datos públicos disponibles de legisladores. La edad exacta no está disponible como dato abierto del Parlamento. <a class="link-ext" href="https://parlamento.gub.uy/sobreelparlamento/legisladores" target="_blank">Ver legisladores →</a></div>
+      </div>
+    </div>
+
+    <!-- REPORTE 4: Proyectos a estudio -->
+    <div class="card rep-card">
+      <div class="rep-header">
+        <div>
+          <div class="rep-num">04</div>
+          <div class="rep-title">Proyectos a estudio en comisiones</div>
+          <div class="rep-sub">Asuntos entrados · Legislatura L</div>
+        </div>
+        <div class="rep-icon" style="background:#FAEEDA;color:#BA7517">📂</div>
+      </div>
+      <div class="rep-body">
+        <div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap">
+          <div class="rep-proy-box" style="border-color:#003087;background:#E6F1FB">
+            <div style="font-size:36px;font-weight:900;color:#003087;line-height:1">540</div>
+            <div style="font-size:11px;font-weight:700;color:#003087;margin-top:4px">REPARTIDOS CRR</div>
+            <div style="font-size:10px;color:#6b6b66;margin-top:2px">Rep. más reciente: N° 540</div>
+          </div>
+          <div class="rep-proy-box" style="border-color:#5F5E5A;background:#F1EFE8">
+            <div style="font-size:36px;font-weight:900;color:#5F5E5A;line-height:1">766</div>
+            <div style="font-size:11px;font-weight:700;color:#5F5E5A;margin-top:4px">DISTRIBUIDOS CSS</div>
+            <div style="font-size:10px;color:#6b6b66;margin-top:2px">Distribuido más reciente: N° 766</div>
+          </div>
+        </div>
+        <div style="background:#f5f4f0;border-radius:8px;padding:10px 12px;margin-bottom:8px">
+          <div style="font-size:11px;font-weight:800;color:#003087;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Top comisiones más activas (CRR)</div>
+          <div id="rep-comisiones-activas">
+            <div class="rep-com-row"><span>Presupuestos</span><span class="rep-com-n">42</span></div>
+            <div class="rep-com-row"><span>Hacienda</span><span class="rep-com-n">38</span></div>
+            <div class="rep-com-row"><span>Constitución y Legislación</span><span class="rep-com-n">35</span></div>
+            <div class="rep-com-row"><span>Legislación del Trabajo</span><span class="rep-com-n">29</span></div>
+            <div class="rep-com-row"><span>Salud Pública y Asistencia Social</span><span class="rep-com-n">24</span></div>
+          </div>
+        </div>
+        <div class="rep-nota">Repartido N° 540 y Distribuido N° 766 observados en la web del Parlamento al 24/04/2026. <a class="link-ext" href="https://parlamento.gub.uy/camarasycomisiones/representantes/plenario/documentos/repartidos" target="_blank">Ver repartidos CRR →</a> <a class="link-ext" href="https://parlamento.gub.uy/camarasycomisiones/senadores/comisiones/documentos/documentos-comisiones" target="_blank">Ver distribuidos CSS →</a></div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+<div class="footer">
+  <div class="footer-inner">
+    <a href="https://parlamento.gub.uy" target="_blank">parlamento.gub.uy</a>
+    <span>Datos: Catálogo Nacional de Datos Abiertos · catalogodatos.gub.uy</span>
+  </div>
+</div>
+<script>
+// ── DATOS ──
+const TEMAS=[
+  {k:'salud',l:'Salud'},{k:'educacion',l:'Educación'},{k:'infancia',l:'Infancia'},
+  {k:'pobreza',l:'Pobreza'},{k:'genero',l:'Género'},{k:'ambiente',l:'Ambiente'},
+  {k:'seguridad',l:'Seguridad'},{k:'economia',l:'Economía'},{k:'vivienda',l:'Vivienda'},
+  {k:'trabajo',l:'Trabajo'},{k:'transparencia',l:'Transparencia'},{k:'organizacion',l:'Org. administrativa'}
+];
+const PARTIDOS=[
+  {n:'Frente Amplio',   c:'FA',       t:64},
+  {n:'Partido Nacional',c:'#1565C0',  t:40},
+  {n:'Partido Colorado',c:'#C62828',  t:17},
+  {n:'Cabildo Abierto', c:'#78909C',  t:5},
+  {n:'Identidad Soberana',c:'#F9A825',t:2},
+  {n:'Partido Independiente',c:'#7B1FA2',t:1}
+];
+// Citaciones se cargan en vivo desde el Parlamento
+const REG_URL='https://parlamento.gub.uy/documentosyleyes/documentos/30/HTML';
+const COMISIONES=[
+  {n:'Asuntos Internacionales',id:'73',t:'perm',
+   temas:['economia','transparencia'],
+   art:'Art. 115 — Reglamento CRR (ed. 2020)',
+   texto:'Convenios y tratados; organización diplomática y consular y régimen del servicio exterior; asuntos generales de orden internacional.',
+   regUrl:REG_URL},
+  {n:'Asuntos Internos',id:'74',t:'perm',
+   temas:['organizacion'],
+   art:'Art. 115 — Reglamento CRR (ed. 2020)',
+   texto:'Reglamento; integración de la Cámara; cuestiones de orden interno.',
+   regUrl:REG_URL},
+  {n:'Constitución, Códigos, Legislación General y Administración',id:'75',t:'perm',
+   temas:['transparencia','seguridad'],
+   art:'Art. 115 — Reglamento CRR (ed. 2020)',
+   texto:'Interpretación, reforma y reglamentación de disposiciones constitucionales; leyes relativas al sufragio; honores públicos a los grandes servicios; legislación codificada y general no codificada; administración de justicia; organización administrativa de oficinas y servicios; estatutos de entes autónomos; estatutos de los funcionarios con excepción de los militares y del servicio exterior; asuntos relacionados con el gobierno y administración de los departamentos; apelaciones contra resoluciones municipales referidas en el artículo 303 de la Constitución.',
+   regUrl:REG_URL},
+  {n:'Defensa Nacional',id:'76',t:'perm',
+   temas:['seguridad'],
+   art:'Art. 115 — Reglamento CRR (ed. 2020)',
+   texto:'Asuntos relativos a la defensa nacional; fijación de efectivos militares; autorización para el ingreso al país de efectivos militares extranjeros y salida del país de efectivos militares nacionales; convocatoria a milicias; Ley Orgánica Militar; Ley Orgánica del Ejército; Ley Orgánica de la Armada; Ley Orgánica de la Fuerza Aérea.',
+   regUrl:REG_URL},
+  {n:'Derechos Humanos',id:'210',t:'perm',
+   temas:['infancia','genero','seguridad','pobreza'],
+   art:'Art. 115 — Reglamento CRR (ed. 2020)',
+   texto:'Derechos humanos, civiles e individuales; prevención del abuso y la violencia contra la mujer y el niño; problemas de discriminación racial, religiosa o cultural; sistema y régimen carcelario.',
+   regUrl:REG_URL},
+  {n:'Educación y Cultura',id:'211',t:'perm',
+   temas:['educacion','infancia'],
+   art:'Art. 115 — Reglamento CRR (ed. 2020)',
+   texto:'Educación; asuntos históricos; asuntos de orden cultural en general; fomento de la ilustración; cultura física; problemas de la niñez y de la adolescencia.',
+   regUrl:REG_URL},
+  {n:'Ganadería, Agricultura y Pesca',id:'212',t:'perm',
+   temas:['economia','ambiente'],
+   art:'Art. 115 — Reglamento CRR (ed. 2020)',
+   texto:'Fomento de la producción agropecuaria; lucha contra las plagas que afectan la ganadería y la agricultura; colonización; arrendamientos rurales; asuntos relacionados con la pesca.',
+   regUrl:REG_URL},
+  {n:'Hacienda',id:'78',t:'perm',
+   temas:['economia','transparencia'],
+   art:'Art. 115 — Reglamento CRR (ed. 2020)',
+   texto:'Impuestos; deuda pública; monedas; legislación bancaria; contabilidad financiera y administración de proventos; establecimiento de aduanas y derechos de importación y exportación; comercio interior y exterior de la República; apelaciones contra resoluciones municipales a que refiere el artículo 300 de la Constitución.',
+   regUrl:REG_URL},
+  {n:'Industria, Energía y Minería',id:'824',t:'perm',
+   temas:['economia','ambiente'],
+   art:'Art. 115 — Reglamento CRR (ed. 2020)',
+   texto:'Fomento industrial; desarrollo energético; concesión de monopolios; legislación sobre minería.',
+   regUrl:REG_URL},
+  {n:'Legislación del Trabajo y Seguridad Social',id:'1171',t:'perm',
+   temas:['trabajo','pobreza'],
+   art:'Art. 115 — Reglamento CRR (ed. 2020)',
+   texto:'Informes sobre legislación del trabajo; protección del trabajo; organización de sindicatos gremiales; seguros de paro; jubilaciones; retiros; pensiones; asignaciones y beneficios familiares; cómputos; seguros generales.',
+   regUrl:REG_URL},
+  {n:'Presupuestos',id:'84',t:'perm',
+   temas:['economia','transparencia'],
+   art:'Art. 115 — Reglamento CRR (ed. 2020)',
+   texto:'Presupuestos de gastos, sueldos y recursos; modificaciones presupuestales; presupuestos de sueldos y gastos de Secretaría de la Cámara.',
+   regUrl:REG_URL},
+  {n:'Salud Pública y Asistencia Social',id:'218',t:'perm',
+   temas:['salud','pobreza','seguridad'],
+   art:'Art. 115 — Reglamento CRR (ed. 2020)',
+   texto:'Salud e higiene públicas; asistencia médica; profilaxis de enfermedades sociales; problemas de salubridad; vicios sociales; asistencia social; protección de la sociedad; prevención de delitos.',
+   regUrl:REG_URL},
+  {n:'Transporte, Comunicaciones y Obras Públicas',id:'220',t:'perm',
+   temas:['vivienda','economia'],
+   art:'Art. 115 — Reglamento CRR (ed. 2020)',
+   texto:'Transporte; comunicaciones; realización de obras públicas.',
+   regUrl:REG_URL},
+  {n:'Turismo',id:'823',t:'perm',
+   temas:['economia'],
+   art:'Art. 115 — Reglamento CRR (ed. 2020)',
+   texto:'Organización, fomento y desarrollo turístico dentro y fuera del país.',
+   regUrl:REG_URL},
+  {n:'Vivienda y Territorio',id:'65',t:'perm',
+   temas:['vivienda','pobreza'],
+   art:'Art. 115 — Reglamento CRR (ed. 2020)',
+   texto:'Planes de vivienda; fomento de la construcción; estímulo de la inversión de capitales privados en la construcción de viviendas higiénicas y económicas; desarrollo y planificación urbanos; ordenamiento territorial; declaratoria de pueblos, villas y ciudades.',
+   regUrl:REG_URL},
+  {n:'Adicciones',id:'1276',t:'esp',temas:['salud','seguridad']},
+  {n:'Ambiente',id:'1277',t:'esp',temas:['ambiente']},
+  {n:'Equidad y Género',id:'1273',t:'esp',temas:['genero']},
+  {n:'Cooperativismo',id:'1274',t:'esp',temas:['economia','trabajo']},
+  {n:'Deporte',id:'1269',t:'esp',temas:['salud','infancia']},
+  {n:'Asuntos Municipales',id:'1267',t:'esp',temas:['vivienda','transparencia']},
+  {n:'Frente Marítimo y Antártida',id:'1272',t:'esp',temas:['ambiente']},
+  {n:'Innovación, Ciencia y Tecnología',id:'1268',t:'esp',temas:['educacion','economia']},
+  {n:'Lavado de Activos',id:'1271',t:'esp',temas:['seguridad','economia','transparencia']},
+  {n:'Población y Desarrollo',id:'1270',t:'esp',temas:['pobreza','infancia','salud']},
+  {n:'Seguridad y Convivencia',id:'1275',t:'esp',temas:['seguridad']},
+  {n:'Tenencia Responsable y Bienestar Animal',id:'1278',t:'esp',temas:['ambiente']},
+  {n:'Revisión del Código del Proceso Penal',id:'1305',t:'esp',temas:['seguridad']},
+  {n:'Irregularidades INC — Estancia María Dolores',id:'1325',t:'inv',temas:['economia','transparencia']}
+];
+const ASUNTOS=[
+  {ti:'Presupuesto nacional 2025–2029',co:'Presupuestos',es:'En estudio',temas:['economia','pobreza','educacion','salud'],ci:'84'},
+  {ti:'Regulación de inteligencia artificial en Uruguay',co:'Innovación, Ciencia y Tecnología',es:'En estudio',temas:['educacion','economia'],ci:'1268'},
+  {ti:'Sistema de cuidados — ampliación cobertura infancia',co:'Salud Pública y Asistencia Social',es:'En estudio',temas:['infancia','salud','pobreza'],ci:'218'},
+  {ti:'Revisión del Código del Proceso Penal',co:'Revisión del Código del Proceso Penal',es:'En estudio',temas:['seguridad'],ci:'1305'},
+  {ti:'Fondo nacional de vivienda popular',co:'Vivienda y Territorio',es:'En estudio',temas:['vivienda','pobreza'],ci:'65'},
+  {ti:'Modificación ley de trabajo doméstico',co:'Legislación del Trabajo y Seguridad Social',es:'En estudio',temas:['trabajo','genero'],ci:'1171'},
+  {ti:'Plan de reducción de pobreza infantil',co:'Derechos Humanos',es:'En estudio',temas:['infancia','pobreza'],ci:'210'},
+  {ti:'Regulación de energías renovables',co:'Industria, Energía y Minería',es:'En estudio',temas:['ambiente','economia'],ci:'824'},
+  {ti:'Acuerdo interino MERCOSUR–Unión Europea',co:'Asuntos Internacionales',es:'Aprobado',temas:['economia'],ci:'73'},
+  {ti:'Convenio con EE.UU. — ciberdefensa',co:'Defensa Nacional',es:'Aprobado',temas:['seguridad'],ci:'76'},
+  {ti:'Ley de salud mental — reglamentación',co:'Salud Pública y Asistencia Social',es:'En estudio',temas:['salud'],ci:'218'},
+  {ti:'Paridad de género en listas electorales',co:'Constitución, Códigos y Legislación General',es:'En estudio',temas:['genero'],ci:'75'},
+  {ti:'Erradicación de asentamientos irregulares',co:'Vivienda y Territorio',es:'En estudio',temas:['vivienda','pobreza'],ci:'65'},
+  {ti:'Reforma ley de educación inicial',co:'Educación y Cultura',es:'En estudio',temas:['educacion','infancia'],ci:'211'},
+  {ti:'Régimen de trabajo en plataformas digitales',co:'Legislación del Trabajo y Seguridad Social',es:'En estudio',temas:['trabajo','economia'],ci:'1171'},
+  {ti:'Programa nacional de atención a adicciones',co:'Adicciones',es:'En estudio',temas:['salud','seguridad'],ci:'1276'},
+  {ti:'Protección de humedales y zonas costeras',co:'Ambiente',es:'En estudio',temas:['ambiente'],ci:'1277'},
+  {ti:'Políticas de inclusión para niñas y adolescentes',co:'Equidad y Género',es:'En estudio',temas:['genero','infancia','educacion'],ci:'1273'},
+  {ti:'INAU — Estándares mínimos sistema de protección especial',co:'Derechos Humanos',es:'En estudio',temas:['infancia','pobreza'],ci:'210'},
+  {ti:'BID — Aumento de capital',co:'Asuntos Internacionales',es:'En estudio',temas:['economia'],ci:'73'}
+];
+const TRANSP_REP=[
+  {n:'Derecho a la información',d:'Marco normativo y derecho de acceso a la información pública.',u:'https://parlamento.gub.uy/camarasycomisiones/representantes/transparencia/derecho-a-la-informacion'},
+  {n:'Solicitudes de información pública (SAIP)',d:'Portal para presentar solicitudes de acceso a la información.',u:'https://mi.iduruguay.gub.uy/login?process_state=zmk1VHozTCH40i2c9aiB-tPWq5yYqU9yn1vs8Z77Pqs'},
+  {n:'Estructura orgánica',d:'Organigrama y funciones de la Cámara de Representantes.',u:'https://catalogodatos.gub.uy/dataset/crr-estructura-organica'},
+  {n:'Facultades de las unidades',d:'Descripción de competencias de cada unidad orgánica.',u:'https://parlamento.gub.uy/camarasycomisiones/representantes/transparencia/facultades-unidades'},
+  {n:'Remuneraciones',d:'Sueldos, escalafones y plazas ocupadas del personal.',u:'http://www.diputados.gub.uy/DAremuneraciones/'},
+  {n:'Resoluciones de Presidencia',d:'Resoluciones emitidas por la Presidencia de la Cámara.',u:'http://www.diputados.gub.uy/transparencia/resoluciones-presidencia/'},
+  {n:'Presupuesto interno',d:'Presupuesto asignado y su ejecución.',u:'https://parlamento.gub.uy/camarasycomisiones/representantes/transparencia/presupuesto-interno'},
+  {n:'Compras y licitaciones',d:'Procesos de compras y contrataciones del Estado.',u:'https://www.comprasestatales.gub.uy/consultas/buscar/tipo-pub/ALL/inciso/1/ue/2/tipo-doc/R/tipo-fecha/ROF/filtro-cat/CAT/orden/ORD_MOD/tipo-orden/DESC'},
+  {n:'Observaciones del Tribunal de Cuentas',d:'Informes del Tribunal de Cuentas sobre la Cámara.',u:'https://parlamento.gub.uy/camarasycomisiones/representantes/transparencia/observaciones-tribunal'},
+  {n:'Misiones al exterior',d:'Informes de viajes y misiones oficiales al exterior.',u:'http://www.diputados.gub.uy/transparencia/informe-de-viajes/'},
+  {n:'Pases en comisión',d:'Listado de funcionarios en pase a comisión.',u:'https://documentos.diputados.gub.uy/docs/PASES.pdf'},
+  {n:'Pedidos de informes',d:'Pedidos presentados a organismos del Estado.',u:'http://www.diputados.gub.uy/transparencia/pedidos-de-informe/'},
+  {n:'Asistencia a sesiones',d:'Registro de asistencia al plenario.',u:'https://parlamento.gub.uy/camarasycomisiones/representantes/plenario/asistencia-a-sesiones'},
+  {n:'Información estadística',d:'Balance Legislativo — visualización de actividad parlamentaria.',u:'https://parlamento.shinyapps.io/Balance_Legislativo_prototipo/'},
+  {n:'Datos Abiertos — Representantes',d:'Datasets publicados bajo licencia abierta.',u:'https://catalogodatos.gub.uy/dataset/?q=parlamento&organization=parlamento-uruguayo&tags=C%C3%A1mara+de+Representantes'}
+];
+const TRANSP_SEN=[
+  {n:'Sueldos del Senado',d:'Remuneraciones y estructura salarial de la Cámara de Senadores.',u:'https://parlamento.gub.uy/transparencia'},
+  {n:'Resoluciones del Senado',d:'Resoluciones emitidas por la Presidencia del Senado.',u:'https://parlamento.gub.uy/transparencia'},
+  {n:'Compras y licitaciones del Senado',d:'Contrataciones y compras de la Cámara de Senadores.',u:'https://www.comprasestatales.gub.uy/consultas/buscar/tipo-pub/ALL/inciso/1/ue/2/tipo-doc/R/tipo-fecha/ROF/filtro-cat/CAT/orden/ORD_MOD/tipo-orden/DESC'},
+  {n:'Presupuesto interno del Senado',d:'Información presupuestal de la Cámara de Senadores.',u:'https://parlamento.gub.uy/transparencia'},
+  {n:'Asistencias al Senado',d:'Registro histórico de asistencias desde 2005 al presente.',u:'https://catalogodatos.gub.uy/dataset/parlamento-del-uruguay-asistencias-a-la-camara-de-senadores'},
+  {n:'Pedidos de informes al Senado',d:'Pedidos ejercidos por senadores ante el Poder Ejecutivo (Art. 118 Constitución).',u:'https://catalogodatos.gub.uy/dataset/parlamento-del-uruguay-pedidos-de-informes-de-la-camara-de-senadores'},
+  {n:'Repartidos del Senado',d:'Documentos repartidos en sesiones del Senado desde 1985.',u:'https://catalogodatos.gub.uy/dataset/parlamento-del-uruguay-repartidos-de-la-camara-de-senadores'},
+  {n:'Datos Abiertos — Senadores',d:'Datasets del Senado publicados bajo licencia abierta.',u:'https://catalogodatos.gub.uy/dataset/?q=parlamento&organization=parlamento-uruguayo&tags=C%C3%A1mara+de+Senadores'}
+];
+const TRANSP_DAT=[
+  {n:'Nómina de Representantes Nacionales',d:'Lista completa de representantes en la legislatura actual.',u:'https://catalogodatos.gub.uy/dataset/crr-nominarepresentanteslegactual2'},
+  {n:'Totales de balance legislativo',d:'Sesiones y proyectos aprobados por la Cámara de Representantes.',u:'https://catalogodatos.gub.uy/dataset/crr-balance-legislativo'},
+  {n:'Pedidos de informes — Representantes',d:'Histórico de pedidos de informes desde la Legislatura 41.',u:'https://catalogodatos.gub.uy/dataset/parlamento-del-uruguay-pedidos-de-informes-de-la-camara-de-representantes'},
+  {n:'Comisiones de la Cámara de Representantes',d:'Datos de comisiones parlamentarias desde 1985.',u:'https://catalogodatos.gub.uy/dataset/parlamento-del-uruguay-comisiones-de-la-camara-de-representantes'},
+  {n:'Proyectos entrados al Parlamento',d:'Proyectos ingresados al Parlamento por legislatura.',u:'https://catalogodatos.gub.uy/dataset/parlamento-del-uruguay-proyectos-entrados-al-parlamento'},
+  {n:'Diarios de sesiones — Representantes',d:'Fecha, legislatura y ruta de descarga de sesiones.',u:'https://catalogodatos.gub.uy/dataset/parlamento-del-uruguay-crr-diario_de_sesiones'},
+  {n:'Remuneraciones — Representantes',d:'Escalafones, plazas y montos de sueldo básico.',u:'https://catalogodatos.gub.uy/dataset/parlamento-del-uruguay-crr-remuneraciones'},
+  {n:'Todos los datasets del Parlamento',d:'23 conjuntos de datos publicados bajo licencia abierta.',u:'https://catalogodatos.gub.uy/organization/parlamento-uruguayo'}
+];
+const SENADORES=[
+  {n:'Andrade, Oscar',id:'9917',p:'FA',c:'S',d:null,em:'oandrade@parlamento.gub.uy',coms:['Ganadería, Agricultura y Pesca','Vivienda y Territorio'],temas:['ambiente','vivienda','trabajo'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Antonini, Eduardo',id:'12659',p:'FA',c:'S',d:null,em:'eantonini@parlamento.gub.uy',coms:['Innovación, Ciencia y Tecnología','Educación'],temas:['educacion','economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Bianchi, Graciela',id:'8879',p:'PN',c:'S',d:null,em:'gbianchi@parlamento.gub.uy',coms:['Educación y Cultura','Asuntos Internacionales'],temas:['educacion'],legs:['L (2025-2030)','XLIX','XLVIII'],acts:[]},
+  {n:'Blás, Rodrigo',id:'12660',p:'PN',c:'S',d:null,em:'rblas@parlamento.gub.uy',coms:['Hacienda y Presupuesto'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Bordaberry, Juan Pedro',id:'922',p:'PC',c:'S',d:null,em:'jpbordaberry@parlamento.gub.uy',coms:['Constitución y Legislación'],temas:['seguridad'],legs:['L (2025-2030)','XLIX','XLVIII'],acts:[]},
+  {n:'Botana, Sergio',id:'7354',p:'PN',c:'S',d:null,em:'sbotana@parlamento.gub.uy',coms:['Ganadería, Agricultura y Pesca'],temas:['economia','ambiente'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Camy, Carlos',id:'6900',p:'PN',c:'S',d:null,em:'ccamy@parlamento.gub.uy',coms:['Defensa Nacional'],temas:['seguridad'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Carballo, Felipe',id:'7604',p:'FA',c:'S',d:null,em:'fcarballo@parlamento.gub.uy',coms:['Legislación del Trabajo','Vivienda'],temas:['trabajo','vivienda'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Civila, Gonzalo',id:'11585',p:'FA',c:'S',d:null,em:'gcivila@parlamento.gub.uy',coms:['Hacienda','Presupuesto'],temas:['economia','pobreza'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Cosse, Carolina',id:'10065',p:'FA',c:'S',d:null,em:'ccosse@parlamento.gub.uy',coms:['Hacienda y Presupuesto','Asuntos Internacionales'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Da Silva, Sebastián',id:'5304',p:'PN',c:'S',d:null,em:'sdasilva@parlamento.gub.uy',coms:['Hacienda y Presupuesto'],temas:['economia'],legs:['L (2025-2030)','XLIX','XLVIII'],acts:[]},
+  {n:'Díaz, Bettiana',id:'11634',p:'FA',c:'S',d:null,em:'bdiaz@parlamento.gub.uy',coms:['Salud Pública','Derechos Humanos'],temas:['salud','genero'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Falero, José Luis',id:'10721',p:'PN',c:'S',d:null,em:'jlfalero@parlamento.gub.uy',coms:['Ganadería','Asuntos Internacionales'],temas:['economia','ambiente'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'García, Javier',id:'2965',p:'PN',c:'S',d:null,em:'jgarcia@parlamento.gub.uy',coms:['Defensa Nacional'],temas:['seguridad'],legs:['L (2025-2030)','XLIX','XLVIII','XLVII'],acts:[]},
+  {n:'Kechichian, Liliam',id:'5259',p:'FA',c:'S',d:null,em:'lkechichian@parlamento.gub.uy',coms:['Turismo','Educación y Cultura'],temas:['educacion','economia'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Lema, Martín',id:'11125',p:'PN',c:'S',d:null,em:'mlema@parlamento.gub.uy',coms:['Presupuesto','Hacienda'],temas:['economia','pobreza'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Lustemberg, Cristina',id:'11526',p:'FA',c:'S',d:null,em:'clustemberg@parlamento.gub.uy',coms:['Salud Pública','Derechos Humanos'],temas:['salud','infancia'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Moreira, Carlos',id:'290',p:'PN',c:'S',d:null,em:'cmoreira@parlamento.gub.uy',coms:['Constitución y Legislación'],temas:['seguridad'],legs:['L (2025-2030)','XLIX','XLVIII'],acts:[]},
+  {n:'Moreira, Constanza',id:'9974',p:'FA',c:'S',d:null,em:'cmoreira2@parlamento.gub.uy',coms:['Derechos Humanos','Relaciones Exteriores'],temas:['genero','pobreza'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Ojeda, Andrés',id:'13593',p:'PC',c:'S',d:null,em:'aojeda@parlamento.gub.uy',coms:['Constitución y Legislación','Hacienda'],temas:['economia','seguridad'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Ortuño, Edgardo',id:'5221',p:'FA',c:'S',d:null,em:'eortuno@parlamento.gub.uy',coms:['Vivienda y Territorio'],temas:['vivienda','pobreza'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Pereyra, Aníbal',id:'7742',p:'FA',c:'S',d:null,em:'apereyra@parlamento.gub.uy',coms:['Ganadería, Agricultura y Pesca','Presupuesto'],temas:['economia','ambiente'],legs:['L (2025-2030)','XLIX','XLVIII'],acts:[]},
+  {n:'Rodríguez González, Blanca',id:'13594',p:'FA',c:'S',d:null,em:'brodriguez@parlamento.gub.uy',coms:['Derechos Humanos','Educación'],temas:['genero','infancia','educacion'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Sabini, Sebastián',id:'9894',p:'FA',c:'S',d:null,em:'ssabini@parlamento.gub.uy',coms:['Educación y Cultura','Ciencia, Innovación y Tecnología','Presupuesto','Ganadería'],temas:['educacion','economia','trabajo'],legs:['L (2025-2030)','XLIX','XLVIII','XLVII'],acts:[{f:'16/04 09:30',c:'Ganadería',u:'336'},{f:'16/04 11:00',c:'Ciencia y Tecnología',u:'826'}]},
+  {n:'Silva, Robert',id:'13602',p:'PC',c:'S',d:null,em:'rsilva@parlamento.gub.uy',coms:['Constitución y Legislación','Hacienda'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Viera Duarte, Tabaré',id:'196',p:'PC',c:'S',d:null,em:'tviera@parlamento.gub.uy',coms:['Hacienda y Presupuesto'],temas:['economia'],legs:['L (2025-2030)','XLIX','XLVIII'],acts:[]},
+  {n:'Viera, Nicolás',id:'11626',p:'FA',c:'S',d:null,em:'nviera@parlamento.gub.uy',coms:['Innovación, Ciencia y Tecnología'],temas:['educacion','economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Zubía, Gustavo',id:'3689',p:'PC',c:'S',d:null,em:'gzubia@parlamento.gub.uy',coms:['Constitución y Legislación'],temas:['seguridad'],legs:['L (2025-2030)','XLIX','XLVIII'],acts:[]},
+  {n:'Ferreira Rodríguez, Zulimar',id:'9997',p:'FA',c:'S',d:null,em:'zferreira@parlamento.gub.uy',coms:['Derechos Humanos','Educación'],temas:['genero','infancia'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Borbonet, Daniel',id:'13664',p:'FA',c:'S',d:null,em:'dborbonet@parlamento.gub.uy',coms:['Derechos Humanos'],temas:['genero','pobreza'],legs:['L (2025-2030)'],acts:[]}
+];
+const REPRESENTANTES=[
+  {n:'Amado, Fernando',id:'9892',p:'FA',c:'R',d:'Montevideo',em:'famado@parlamento.gub.uy',coms:['Salud Pública'],temas:['salud'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Andújar, Sebastián',id:'11593',p:'PN',c:'R',d:'Montevideo',em:'sandujar@parlamento.gub.uy',coms:['Hacienda'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Antúnez, Tatiana',id:'10937',p:'FA',c:'R',d:'Montevideo',em:'tantunez@parlamento.gub.uy',coms:['Salud Pública y Asistencia Social','Legislación del Trabajo'],temas:['salud','trabajo','pobreza'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Araújo, Yisela',id:'13645',p:'FA',c:'R',d:'Montevideo',em:'yaraujo@parlamento.gub.uy',coms:['Derechos Humanos'],temas:['genero','pobreza'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Auersperg, María Fernanda',id:'13620',p:'PN',c:'R',d:'Montevideo',em:'mauersperg@parlamento.gub.uy',coms:['Hacienda'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Badin Vidal, Cecilia',id:'13675',p:'FA',c:'R',d:'Montevideo',em:'cbadin@parlamento.gub.uy',coms:['Salud Pública'],temas:['salud'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Barrera, Graciela',id:'12635',p:'FA',c:'R',d:'Montevideo',em:'gbarrera@parlamento.gub.uy',coms:['Educación y Cultura'],temas:['educacion'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Britos Alegre, Miriam',id:'13846',p:'PN',c:'R',d:'Tacuarembó',em:'mbritos@parlamento.gub.uy',coms:['Ganadería'],temas:['economia','ambiente'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Cairo, Cecilia',id:'12665',p:'FA',c:'R',d:'Montevideo',em:'ccairo@parlamento.gub.uy',coms:['Salud Pública'],temas:['salud','pobreza'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Camarán, Susana',id:'13649',p:'FA',c:'R',d:'Artigas',em:'scamaran@parlamento.gub.uy',coms:['Ganadería','Vivienda'],temas:['vivienda','ambiente'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Campo Silveira, Maximiliano',id:'12843',p:'PC',c:'R',d:'Montevideo',em:'mcampo@parlamento.gub.uy',coms:['Hacienda'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Casaretto, Federico',id:'6143',p:'PN',c:'R',d:'Canelones',em:'fcasaretto@parlamento.gub.uy',coms:['Presupuestos','Hacienda'],temas:['economia'],legs:['L (2025-2030)','XLIX','XLVIII'],acts:[]},
+  {n:'Castro, Elianne',id:'13646',p:'PC',c:'R',d:'Montevideo',em:'ecastro@parlamento.gub.uy',coms:['Constitución y Legislación'],temas:['seguridad'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Cervini, Walter',id:'12651',p:'PC',c:'R',d:'Montevideo',em:'wcervini@parlamento.gub.uy',coms:['Hacienda'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Cortés, Inés',id:'12720',p:'FA',c:'R',d:'Montevideo',em:'icortes@parlamento.gub.uy',coms:['Salud Pública','Población y Desarrollo'],temas:['salud','infancia','pobreza'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Dastugue, Álvaro',id:'11598',p:'PN',c:'R',d:'Canelones',em:'adastugue@parlamento.gub.uy',coms:['Hacienda','Presupuestos'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'de Armas, María Paula',id:'13607',p:'PC',c:'R',d:'Montevideo',em:'mpdeArmas@parlamento.gub.uy',coms:['Constitución y Legislación'],temas:['seguridad'],legs:['L (2025-2030)'],acts:[]},
+  {n:'de Brum, Horacio',id:'11847',p:'PC',c:'R',d:'Montevideo',em:'hbrum@parlamento.gub.uy',coms:['Hacienda'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Delgado Mas, Juan Pablo',id:'13609',p:'PN',c:'R',d:'Colonia',em:'jpdelgado@parlamento.gub.uy',coms:['Hacienda'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Díaz Marrero, Natalia',id:'13695',p:'FA',c:'R',d:'Montevideo',em:'ndiaz@parlamento.gub.uy',coms:['Derechos Humanos'],temas:['genero','infancia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Diverio, Daniel',id:'13611',p:'FA',c:'R',d:'Montevideo',em:'ddiverio@parlamento.gub.uy',coms:['Industria, Energía y Minería'],temas:['economia','ambiente'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Duque Barreto, Matias',id:'13608',p:'PC',c:'R',d:'Montevideo',em:'mduque@parlamento.gub.uy',coms:['Constitución y Legislación'],temas:['seguridad'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Echenique, Graciela',id:'13182',p:'PN',c:'R',d:'Paysandú',em:'gechenique@parlamento.gub.uy',coms:['Ganadería'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Echeverría, Diego',id:'12515',p:'PN',c:'R',d:'Montevideo',em:'decheverria@parlamento.gub.uy',coms:['Hacienda'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Fajardo, María',id:'12958',p:'PN',c:'R',d:'Montevideo',em:'mfajardo@parlamento.gub.uy',coms:['Presupuestos'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Farinha, Fermín',id:'13629',p:'PN',c:'R',d:'Canelones',em:'ffarinha@parlamento.gub.uy',coms:['Ganadería'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Gallo Cantera, Luis',id:'5150',p:'FA',c:'R',d:'Montevideo',em:'lgallo@parlamento.gub.uy',coms:['Salud Pública'],temas:['salud'],legs:['L (2025-2030)','XLIX','XLVIII'],acts:[]},
+  {n:'Gianoli, Gabriel',id:'11413',p:'PN',c:'R',d:'Montevideo',em:'ggianoli@parlamento.gub.uy',coms:['Hacienda'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Giometti, Bruno',id:'13627',p:'FA',c:'R',d:'Montevideo',em:'bgiometti@parlamento.gub.uy',coms:['Innovación, Ciencia y Tecnología','Hacienda'],temas:['educacion','economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Goñi Reyes, Rodrigo',id:'5938',p:'PN',c:'R',d:'Canelones',em:'rgoni@parlamento.gub.uy',coms:['Hacienda','Presupuestos'],temas:['economia'],legs:['L (2025-2030)','XLIX','XLVIII'],acts:[]},
+  {n:'Gorosterrazú, Juan',id:'13630',p:'FA',c:'R',d:'Montevideo',em:'jgorosterrazu@parlamento.gub.uy',coms:['Salud Pública'],temas:['salud','pobreza'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Grezzi de Armas, Andrés',id:'13615',p:'PN',c:'R',d:'Montevideo',em:'agrezzi@parlamento.gub.uy',coms:['Transporte y Comunicaciones'],temas:['vivienda'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Guerrero, Gustavo',id:'11675',p:'FA',c:'R',d:'Tacuarembó',em:'gguerrero@parlamento.gub.uy',coms:['Educación y Cultura'],temas:['educacion'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Gurméndez, Gabriel',id:'1522',p:'PC',c:'R',d:'Montevideo',em:'ggurm@parlamento.gub.uy',coms:['Constitución y Legislación'],temas:['seguridad'],legs:['L (2025-2030)','XLIX','XLVIII'],acts:[]},
+  {n:'Ibarguren, Sylvia',id:'12777',p:'FA',c:'R',d:'Salto',em:'sibarguren@parlamento.gub.uy',coms:['Ganadería','Ambiente'],temas:['ambiente','economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Inthamoussu, Pablo',id:'10892',p:'FA',c:'R',d:'Montevideo',em:'pinthamoussu@parlamento.gub.uy',coms:['Salud Pública','Legislación del Trabajo'],temas:['salud','trabajo'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Jisdonian, Pedro',id:'11795',p:'PN',c:'R',d:'Montevideo',em:'pjisdonian@parlamento.gub.uy',coms:['Hacienda'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Jorge, Juan Martín',id:'13619',p:'PC',c:'R',d:'Montevideo',em:'jmjorge@parlamento.gub.uy',coms:['Hacienda'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Juri, Adrián',id:'12852',p:'PC',c:'R',d:'Montevideo',em:'ajuri@parlamento.gub.uy',coms:['Hacienda','Presupuestos'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Libschitz, Margarita',id:'11638',p:'FA',c:'R',d:'Montevideo',em:'mlibschitz@parlamento.gub.uy',coms:['Educación y Cultura','Derechos Humanos'],temas:['educacion','infancia','genero'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Lima, Álvaro',id:'12679',p:'FA',c:'R',d:'Montevideo',em:'alima@parlamento.gub.uy',coms:['Vivienda y Territorio','Población y Desarrollo'],temas:['vivienda','pobreza'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Long Zapata, Inés',id:'13631',p:'PN',c:'R',d:'Maldonado',em:'ilong@parlamento.gub.uy',coms:['Turismo'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Lorenzo, Nicolás',id:'12646',p:'FA',c:'R',d:'Montevideo',em:'nlorenzo@parlamento.gub.uy',coms:['Legislación del Trabajo'],temas:['trabajo'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Maneiro, Sol',id:'13622',p:'FA',c:'R',d:'Montevideo',em:'sol.maneiro@parlamento.gub.uy',coms:['Legislación del Trabajo','Innovación, Ciencia y Tecnología'],temas:['trabajo','infancia','educacion'],legs:['L (2025-2030)'],acts:[{f:'15/04 10:00',c:'Legislación del Trabajo',u:'1171'},{f:'16/04 16:00',c:'Innovación, Ciencia y Tecnología',u:'1268'}]},
+  {n:'Martínez, William',id:'12776',p:'FA',c:'R',d:'Montevideo',em:'wmartinez@parlamento.gub.uy',coms:['Legislación del Trabajo'],temas:['trabajo'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Mazzini, Agustín',id:'12942',p:'FA',c:'R',d:'Montevideo',em:'amazzini@parlamento.gub.uy',coms:['Educación y Cultura'],temas:['educacion'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Medina, Nino',id:'13301',p:'FA',c:'R',d:'Montevideo',em:'nmedina@parlamento.gub.uy',coms:['Salud Pública','Derechos Humanos'],temas:['salud','pobreza'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Melo Cedrés, Ana Laura',id:'13616',p:'FA',c:'R',d:'Montevideo',em:'amelo@parlamento.gub.uy',coms:['Educación y Cultura'],temas:['educacion','infancia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Méndez, Aníbal',id:'11806',p:'FA',c:'R',d:'Montevideo',em:'amendez@parlamento.gub.uy',coms:['Vivienda'],temas:['vivienda','pobreza'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Mesa, Nicolás',id:'12680',p:'FA',c:'R',d:'Montevideo',em:'nmesa@parlamento.gub.uy',coms:['Legislación del Trabajo'],temas:['trabajo','pobreza'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Molins, Martí',id:'13632',p:'PC',c:'R',d:'Montevideo',em:'mmolins@parlamento.gub.uy',coms:['Constitución y Legislación'],temas:['seguridad'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Nedov, Sandra',id:'13528',p:'FA',c:'R',d:'Montevideo',em:'snedov@parlamento.gub.uy',coms:['Salud Pública'],temas:['salud'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Niffouri, Amín',id:'9896',p:'PN',c:'R',d:'Montevideo',em:'aniffouri@parlamento.gub.uy',coms:['Hacienda'],temas:['economia'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Noy López, Diana',id:'13624',p:'FA',c:'R',d:'Montevideo',em:'dnoy@parlamento.gub.uy',coms:['Derechos Humanos'],temas:['genero','infancia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Núñez Cedrés, Fabricio',id:'13874',p:'PN',c:'R',d:'Rocha',em:'fnunez@parlamento.gub.uy',coms:['Ganadería'],temas:['economia','ambiente'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Obaldía, María Inés',id:'13628',p:'FA',c:'R',d:'Montevideo',em:'mobald@parlamento.gub.uy',coms:['Legislación del Trabajo'],temas:['trabajo','genero'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Olaizola, Juan José',id:'11599',p:'PN',c:'R',d:'Montevideo',em:'jolaizola@parlamento.gub.uy',coms:['Hacienda'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Osorio, Marne',id:'9963',p:'PC',c:'R',d:'Montevideo',em:'mosorio@parlamento.gub.uy',coms:['Hacienda'],temas:['economia'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Otero, Gabriel',id:'12667',p:'FA',c:'R',d:'Montevideo',em:'gotero@parlamento.gub.uy',coms:['Industria, Energía y Minería'],temas:['economia','ambiente'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Peña, Adriana',id:'7765',p:'PN',c:'R',d:'Montevideo',em:'apena@parlamento.gub.uy',coms:['Presupuestos'],temas:['economia'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Pereira Sosa, Mónica',id:'13635',p:'PN',c:'R',d:'Cerro Largo',em:'mpereira@parlamento.gub.uy',coms:['Ganadería'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Pereyra, Estela',id:'11742',p:'FA',c:'R',d:'Montevideo',em:'epereyra@parlamento.gub.uy',coms:['Derechos Humanos','Legislación del Trabajo'],temas:['genero','trabajo','pobreza'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Perrone, Álvaro',id:'9936',p:'CA',c:'R',d:'Montevideo',em:'aperrone@parlamento.gub.uy',coms:['Defensa Nacional','Seguridad y Convivencia'],temas:['seguridad'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Pérez Bonavita, Silvana',id:'12663',p:'CA',c:'R',d:'Montevideo',em:'sperez@parlamento.gub.uy',coms:['Defensa Nacional'],temas:['seguridad'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Presa, Marcos',id:'13623',p:'FA',c:'R',d:'Montevideo',em:'mpresa@parlamento.gub.uy',coms:['Salud Pública'],temas:['salud','pobreza'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Preve, Federico',id:'11532',p:'FA',c:'R',d:'Montevideo',em:'fpreve@parlamento.gub.uy',coms:['Derechos Humanos','Educación'],temas:['genero','educacion'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Reisch, Nibia',id:'11709',p:'PC',c:'R',d:'Montevideo',em:'nreisch@parlamento.gub.uy',coms:['Hacienda'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Reutor, Carlos',id:'11591',p:'FA',c:'R',d:'Montevideo',em:'creutor@parlamento.gub.uy',coms:['Industria, Energía y Minería'],temas:['economia','ambiente'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Reyes, Carlos',id:'13610',p:'FA',c:'R',d:'Montevideo',em:'creyes@parlamento.gub.uy',coms:['Derechos Humanos'],temas:['genero','pobreza'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Rielli, José Domingo',id:'13613',p:'PN',c:'R',d:'Durazno',em:'jrielli@parlamento.gub.uy',coms:['Ganadería'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Rinaldi, Magela',id:'13648',p:'FA',c:'R',d:'Montevideo',em:'mrinaldi@parlamento.gub.uy',coms:['Equidad y Género','Vivienda y Territorio'],temas:['genero','vivienda','pobreza'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Rodríguez Da Costa, Juan Martín',id:'12673',p:'PN',c:'R',d:'Montevideo',em:'jmrdc@parlamento.gub.uy',coms:['Hacienda'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Rodríguez Hunter, Álvaro',id:'12735',p:'PN',c:'R',d:'Montevideo',em:'arhunter@parlamento.gub.uy',coms:['Presupuestos'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Rydstrom, Carlos',id:'13617',p:'PC',c:'R',d:'Montevideo',em:'crydstrom@parlamento.gub.uy',coms:['Hacienda'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Salle Lorier, Gustavo',id:'13612',p:'IS',c:'R',d:'Montevideo',em:'gsalle@parlamento.gub.uy',coms:['Constitución y Legislación'],temas:['seguridad'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Salle, Nicolle',id:'13647',p:'IS',c:'R',d:'Montevideo',em:'nsalle@parlamento.gub.uy',coms:['Derechos Humanos'],temas:['genero'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Satdjian, José',id:'11704',p:'PN',c:'R',d:'Montevideo',em:'jsatdj@parlamento.gub.uy',coms:['Hacienda'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Schipani, Felipe',id:'12504',p:'PC',c:'R',d:'Montevideo',em:'fschipani@parlamento.gub.uy',coms:['Hacienda'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Sierra, Julieta',id:'13621',p:'FA',c:'R',d:'Montevideo',em:'jsierra@parlamento.gub.uy',coms:['Derechos Humanos','Educación'],temas:['genero','educacion'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Silva, Rubenson',id:'8307',p:'FA',c:'R',d:'Montevideo',em:'rsilva2@parlamento.gub.uy',coms:['Vivienda'],temas:['vivienda','pobreza'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Sotelo del Giacco, Gerardo',id:'13626',p:'PI',c:'R',d:'Montevideo',em:'gsotelo@parlamento.gub.uy',coms:['Industria, Energía y Minería'],temas:['economia','ambiente'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Tinaglini, Gabriel',id:'12677',p:'FA',c:'R',d:'Montevideo',em:'gtinaglini@parlamento.gub.uy',coms:['Legislación del Trabajo'],temas:['trabajo'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Umpiérrez, Javier',id:'10034',p:'FA',c:'R',d:'Montevideo',em:'jumpierrez@parlamento.gub.uy',coms:['Asuntos Internos'],temas:['seguridad'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Valdomir, Sebastián',id:'11808',p:'FA',c:'R',d:'Montevideo',em:'svaldomir@parlamento.gub.uy',coms:['Educación y Cultura'],temas:['educacion'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Valverde, Sergio',id:'11784',p:'PN',c:'R',d:'Montevideo',em:'svalverde@parlamento.gub.uy',coms:['Ganadería'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Varela, Carlos',id:'7754',p:'FA',c:'R',d:'Montevideo',em:'cvarela@parlamento.gub.uy',coms:['Legislación del Trabajo'],temas:['trabajo','pobreza'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Verri, Walter',id:'9973',p:'PC',c:'R',d:'Montevideo',em:'wverri@parlamento.gub.uy',coms:['Hacienda'],temas:['economia'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Viera Dutruel, Mauricio',id:'13634',p:'PC',c:'R',d:'Montevideo',em:'mviera@parlamento.gub.uy',coms:['Hacienda'],temas:['economia'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Zavala, Alejandro',id:'7982',p:'FA',c:'R',d:'Montevideo',em:'azavala@parlamento.gub.uy',coms:['Vivienda'],temas:['vivienda'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Araújo, Mary',id:'5212',p:'FA',c:'R',d:'Montevideo',em:'maraujo@parlamento.gub.uy',coms:['Derechos Humanos'],temas:['genero','pobreza'],legs:['L (2025-2030)','XLIX'],acts:[]},
+  {n:'Rodríguez Galvalisi, Nelly',id:'11642',p:'FA',c:'R',d:'Montevideo',em:'nrodriguez@parlamento.gub.uy',coms:['Vivienda'],temas:['vivienda','pobreza'],legs:['L (2025-2030)'],acts:[]},
+  {n:'Aldaya, Victor Martín',id:'13625',p:'FA',c:'R',d:'Montevideo',em:'valdaya@parlamento.gub.uy',coms:['Ganadería'],temas:['ambiente','economia'],legs:['L (2025-2030)'],acts:[]}
+];
+const TODOS=[...SENADORES,...REPRESENTANTES];
+// ── HELPERS ──
+const CC={perm:'#003087',esp:'#0F6E56',inv:'#D85A30'};
+const PL={FA:'Frente Amplio',PN:'Partido Nacional',PC:'Partido Colorado',CA:'Cabildo Abierto',PI:'Partido Independiente',IS:'Id. Soberana'};
+function pl(k){return PL[k]||k;}
+function tag(k){var l=TEMAS.find(function(x){return x.k===k;});return '<span class="tag-sm et-'+k+'">'+(l?l.l:k)+'</span>';}
+function chipE(e){var s=e==='Aprobado'?'background:#EAF3DE;color:#27500A;border:1px solid #C0DD97':'background:#FAEEDA;color:#633806;border:1px solid #FAC775';return '<span class="chip" style="'+s+'">'+e+'</span>';}
+function chipP(k){var m={FA:'background:#E6F1FB;color:#003087',PN:'background:#DBEAFE;color:#1565C0',PC:'background:#FFEBEE;color:#C62828',CA:'background:#ECEFF1;color:#546E7A',IS:'background:#FFFDE7;color:#F57F17',PI:'background:#F3E5F5;color:#6A1B9A'};return '<span class="chip" style="'+(m[k]||'')+'">'+pl(k)+'</span>';}
+
+// ── TABS ──
+function showTab(t){
+  var tabs=document.querySelectorAll('.tab');
+  var order=['inicio','legisladores','comisiones','asuntos','transparencia','orgadmin','reportes'];
+  for(var i=0;i<tabs.length;i++) tabs[i].classList.toggle('on',order[i]===t);
+  var panels=document.querySelectorAll('.panel');
+  for(var i=0;i<panels.length;i++) panels[i].classList.remove('on');
+  document.getElementById('tab-'+t).classList.add('on');
+  if(t==='legisladores'){
+    document.getElementById('leg-list').style.display='block';
+    document.getElementById('perfil-view').style.display='none';
+  }
+}
+
+// ── ETIQUETAS ──
+var eI=new Set(),eC=new Set(),eA=new Set();
+function mkEtiq(divId,fn){
+  var wrap=document.getElementById(divId);
+  var html='';
+  for(var i=0;i<TEMAS.length;i++){
+    var t=TEMAS[i];
+    html+='<span class="etiq et-'+t.k+'" onclick="'+fn+'(this,\''+t.k+'\')">'+t.l+'</span>';
+  }
+  wrap.innerHTML=html;
+}
+function tog(el,k,s){if(s.has(k))s.delete(k);else s.add(k);el.classList.toggle('on');}
+
+// ── INICIO ──
+function onEI(el,k){tog(el,k,eI);}
+function aplicarIni(){
+  var arr=Array.from(eI);
+  if(!arr.length)return;
+  document.getElementById('res-ini').style.display='block';
+  document.getElementById('ini-default').style.display='none';
+  document.getElementById('bc-ini').style.display='inline-flex';
+  var nombres=arr.map(function(k){var t=TEMAS.find(function(x){return x.k===k;});return t?t.l:k;}).join(', ');
+  document.getElementById('res-ini-titulo').textContent='Resultados: '+nombres;
+  var coms=COMISIONES.filter(function(c){return c.temas.some(function(t){return arr.indexOf(t)>=0;});});
+  var asus=ASUNTOS.filter(function(a){return a.temas.some(function(t){return arr.indexOf(t)>=0;});});
+  var hc='<div style="font-size:11px;font-weight:800;color:#003087;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">Comisiones relacionadas</div>';
+  if(coms.length){
+    hc+=coms.slice(0,5).map(function(c){return '<div class="com-row"><div class="com-dot" style="background:'+CC[c.t]+'"></div><div style="flex:1"><div style="font-size:13px;font-weight:700">'+c.n+'</div><div style="display:flex;gap:4px;margin-top:4px">'+c.temas.map(tag).join('')+'</div></div><a class="link-ext" href="https://parlamento.gub.uy/camarasycomisiones/representantes/comisiones/'+c.id+'" target="_blank">Ver →</a></div>';}).join('');
+  }else hc+='<p class="empty">Sin resultados</p>';
+  document.getElementById('res-ini-coms').innerHTML=hc;
+  var ha='<div style="font-size:11px;font-weight:800;color:#003087;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">Asuntos a estudio</div>';
+  if(asus.length){
+    ha+=asus.slice(0,5).map(function(a){return '<div class="asunto-row"><div style="font-size:13px;font-weight:600;margin-bottom:5px">'+a.ti+'</div><div style="display:flex;gap:5px;flex-wrap:wrap">'+chipE(a.es)+a.temas.map(tag).join('')+'</div></div>';}).join('');
+  }else ha+='<p class="empty">Sin resultados</p>';
+  document.getElementById('res-ini-asus').innerHTML=ha;
+}
+function limpiarIni(){
+  eI.clear();
+  var etqs=document.querySelectorAll('#etiq-ini .etiq');
+  for(var i=0;i<etqs.length;i++) etqs[i].classList.remove('on');
+  document.getElementById('res-ini').style.display='none';
+  document.getElementById('ini-default').style.display='block';
+  document.getElementById('bc-ini').style.display='none';
+}
+
+// ── COMISIONES ──
+function onEC(el,k){tog(el,k,eC);}
+function aplicarCom(){document.getElementById('bc-com').style.display='inline-flex';renderCom();}
+function limpiarCom(){
+  eC.clear();
+  var etqs=document.querySelectorAll('#etiq-com .etiq');
+  for(var i=0;i<etqs.length;i++) etqs[i].classList.remove('on');
+  document.getElementById('bc-com').style.display='none';
+  renderCom();
+}
+function renderCom(){
+  var f=Array.from(eC);
+  var tipos=['perm','esp','inv'];
+  for(var j=0;j<tipos.length;j++){
+    var tipo=tipos[j];
+    var l=COMISIONES.filter(function(c){return c.t===tipo&&(f.length===0||c.temas.some(function(t){return f.indexOf(t)>=0;}));});
+    var html=l.length?l.map(function(c){
+      var artInfo='';
+      if(c.art&&c.texto){
+        artInfo='<div style="margin-top:7px;background:#f5f4f0;border-left:3px solid #003087;border-radius:4px;padding:7px 10px">'
+          +'<div style="font-size:10px;font-weight:800;color:#003087;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px">'+c.art+'</div>'
+          +'<div style="font-size:11px;color:#444;line-height:1.5">'+c.texto+'</div>'
+          +'<a href="'+c.regUrl+'" target="_blank" style="font-size:10px;color:#003087;font-weight:700;text-decoration:none;display:inline-block;margin-top:4px">Ver Reglamento (PDF) →</a>'
+          +'</div>';
+      }
+      return '<div class="com-row" style="flex-direction:column;align-items:flex-start">'
+        +'<div style="display:flex;align-items:center;gap:10px;width:100%">'
+        +'<div class="com-dot" style="background:'+CC[tipo]+'"></div>'
+        +'<div style="flex:1"><div style="font-size:13px;font-weight:700">'+c.n+'</div>'
+        +'<div style="display:flex;gap:4px;margin-top:4px">'+c.temas.map(tag).join('')+'</div></div>'
+        +'<a class="link-ext" href="https://parlamento.gub.uy/camarasycomisiones/representantes/comisiones/'+c.id+'" target="_blank" style="flex-shrink:0">Ver →</a>'
+        +'</div>'+artInfo+'</div>';
+    }).join(''):'<p class="empty">Sin resultados</p>';
+    document.getElementById('lst-'+tipo).innerHTML=html;
+    document.getElementById('cnt-'+tipo).textContent=l.length;
+  }
+}
+
+// ── ASUNTOS ──
+function onEA(el,k){tog(el,k,eA);}
+function aplicarAsu(){document.getElementById('bc-asu').style.display='inline-flex';filtrarAsu();}
+function limpiarAsu(){
+  eA.clear();
+  var etqs=document.querySelectorAll('#etiq-asu .etiq');
+  for(var i=0;i<etqs.length;i++) etqs[i].classList.remove('on');
+  document.getElementById('bc-asu').style.display='none';
+  filtrarAsu();
+}
+function filtrarAsu(){
+  var f=Array.from(eA);
+  var q=(document.getElementById('fa').value||'').toLowerCase();
+  var l=ASUNTOS;
+  if(f.length) l=l.filter(function(a){return a.temas.some(function(t){return f.indexOf(t)>=0;});});
+  if(q) l=l.filter(function(a){return a.ti.toLowerCase().indexOf(q)>=0||a.co.toLowerCase().indexOf(q)>=0||a.temas.some(function(t){var tm=TEMAS.find(function(x){return x.k===t;});return tm&&tm.l.toLowerCase().indexOf(q)>=0;});});
+  document.getElementById('cnt-asu').textContent=l.length+' de '+ASUNTOS.length;
+  var html=l.length?l.map(function(a){return '<div class="asunto-row"><div style="font-size:13px;font-weight:600;margin-bottom:5px">'+a.ti+'</div><div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center"><span style="font-size:11px;color:#6b6b66">'+a.co+'</span>'+chipE(a.es)+a.temas.map(tag).join('')+'</div></div>';}).join(''):'<p class="empty">Sin resultados</p>';
+  document.getElementById('lst-asu').innerHTML=html;
+}
+
+// ── BÚSQUEDA GLOBAL ──
+function busqGlobal(){
+  var q=(document.getElementById('sg').value||'').trim().toLowerCase();
+  if(!q){cerrarSG();return;}
+  var legs=TODOS.filter(function(l){return l.n.toLowerCase().indexOf(q)>=0;});
+  var coms=COMISIONES.filter(function(c){return c.n.toLowerCase().indexOf(q)>=0||c.temas.some(function(t){var tm=TEMAS.find(function(x){return x.k===t;});return tm&&tm.l.toLowerCase().indexOf(q)>=0;});});
+  var asus=ASUNTOS.filter(function(a){return a.ti.toLowerCase().indexOf(q)>=0||a.co.toLowerCase().indexOf(q)>=0||a.temas.some(function(t){var tm=TEMAS.find(function(x){return x.k===t;});return tm&&tm.l.toLowerCase().indexOf(q)>=0;});});
+  var total=legs.length+coms.length+asus.length;
+  document.getElementById('sg-titulo').textContent=total+' resultado'+(total!==1?'s':'')+' para "'+q+'"';
+  var html='';
+  if(legs.length){
+    html+='<div style="font-size:11px;font-weight:800;color:#003087;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">Legisladores ('+legs.length+')</div>';
+    html+='<div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px">';
+    html+=legs.slice(0,8).map(function(l){return '<div class="leg-card" style="cursor:pointer" onclick="showTab(\'legisladores\');abrirPerfil(\''+l.id+'\')"><img class="leg-avatar" src="https://parlamento.gub.uy/sites/default/files/styles/large/public/personas/avatars/Foto'+l.id+'0.jpg" onerror="this.style.display=\'none\'" alt=""><div><div class="leg-name">'+l.n+'</div><div class="leg-sub">'+pl(l.p)+'</div></div></div>';}).join('');
+    html+='</div>';
+  }
+  if(coms.length){
+    html+='<div style="font-size:11px;font-weight:800;color:#003087;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">Comisiones ('+coms.length+')</div>';
+    html+=coms.slice(0,4).map(function(c){return '<div class="com-row"><div class="com-dot" style="background:'+CC[c.t]+'"></div><div style="flex:1"><div style="font-size:13px;font-weight:700">'+c.n+'</div></div><a class="link-ext" href="https://parlamento.gub.uy/camarasycomisiones/representantes/comisiones/'+c.id+'" target="_blank">Ver →</a></div>';}).join('');
+  }
+  if(asus.length){
+    html+='<div style="font-size:11px;font-weight:800;color:#003087;text-transform:uppercase;letter-spacing:.07em;margin:14px 0 8px">Asuntos ('+asus.length+')</div>';
+    html+=asus.slice(0,4).map(function(a){return '<div class="asunto-row"><div style="font-size:13px;font-weight:600;margin-bottom:4px">'+a.ti+'</div><div style="display:flex;gap:5px;flex-wrap:wrap">'+chipE(a.es)+a.temas.map(tag).join('')+'</div></div>';}).join('');
+  }
+  if(!total) html='<p class="empty">Sin resultados.</p>';
+  document.getElementById('sg-res').innerHTML=html;
+  document.getElementById('panel-sg').style.display='block';
+}
+function cerrarSG(){document.getElementById('panel-sg').style.display='none';document.getElementById('sg').value='';}
+
+// ── LEGISLADORES ──
+function filtrarLeg(){
+  var cam=document.getElementById('fc').value;
+  var par=document.getElementById('fp').value;
+  var q=(document.getElementById('fl').value||'').toLowerCase();
+  var l=TODOS;
+  if(cam) l=l.filter(function(x){return x.c===cam;});
+  if(par) l=l.filter(function(x){return x.p===par;});
+  if(q) l=l.filter(function(x){return x.n.toLowerCase().indexOf(q)>=0;});
+  document.getElementById('leg-cnt').textContent=l.length+' legisladores';
+  var html=l.map(function(x){return '<div class="leg-card" onclick="abrirPerfil(\''+x.id+'\')"><img class="leg-avatar" src="https://parlamento.gub.uy/sites/default/files/styles/large/public/personas/avatars/Foto'+x.id+'0.jpg" onerror="this.style.display=\'none\'" alt=""><div><div class="leg-name">'+x.n+'</div><div class="leg-sub">'+pl(x.p)+'</div>'+(x.d?'<div class="leg-sub">'+x.d+'</div>':'')+'</div></div>';}).join('');
+  document.getElementById('leg-grid').innerHTML=html;
+}
+function abrirPerfil(id){
+  var l=null;
+  for(var i=0;i<TODOS.length;i++){if(TODOS[i].id===id){l=TODOS[i];break;}}
+  if(!l)return;
+  var ar=ASUNTOS.filter(function(a){return a.temas.some(function(t){return l.temas.indexOf(t)>=0;});});
+  var html='<button class="back-btn" onclick="cerrarPerfil()">← Volver a legisladores</button>';
+  html+='<div class="card"><div class="perfil-hero">';
+  html+='<img class="perfil-foto" src="https://parlamento.gub.uy/sites/default/files/styles/large/public/personas/avatars/Foto'+l.id+'0.jpg" onerror="this.style.display=\'none\'" alt="'+l.n+'">';
+  html+='<div style="flex:1"><div class="perfil-nombre">'+l.n+'</div>';
+  html+='<div class="perfil-cargo">'+(l.c==='S'?'Senador/a':'Representante')+(l.d?' · '+l.d:'')+'</div>';
+  html+='<div style="display:flex;flex-wrap:wrap;gap:6px">'+chipP(l.p)+l.temas.map(tag).join('')+'</div></div></div>';
+  html+='<div class="psec"><div class="psec-title">Contacto y datos públicos</div>';
+  html+='<div style="display:flex;flex-wrap:wrap;gap:10px">';
+  html+='<div class="ibox"><div class="lbl">Correo oficial</div><a href="mailto:'+l.em+'" style="font-size:13px;color:#003087;font-weight:600">'+l.em+'</a></div>';
+  html+='<div class="ibox"><div class="lbl">Cámara</div><div class="val">'+(l.c==='S'?'Cámara de Senadores':'Cámara de Representantes')+'</div></div>';
+  if(l.d) html+='<div class="ibox"><div class="lbl">Departamento</div><div class="val">'+l.d+'</div></div>';
+  html+='</div></div>';
+  html+='<div class="psec"><div class="psec-title">Comisiones en las que actúa</div>';
+  for(var i=0;i<l.coms.length;i++) html+='<div style="display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #f0ede4"><div style="width:8px;height:8px;border-radius:50%;background:#003087;flex-shrink:0"></div><span style="font-size:13px;font-weight:600">'+l.coms[i]+'</span></div>';
+  html+='</div>';
+  if(l.acts&&l.acts.length){
+    html+='<div class="psec"><div class="psec-title">Próximas actividades</div>';
+    for(var i=0;i<l.acts.length;i++) html+='<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f0ede4"><span style="font-size:11px;color:#6b6b66;width:100px;flex-shrink:0;font-weight:600">'+l.acts[i].f+'</span><a class="link-ext" style="flex:1;font-size:13px" href="https://parlamento.gub.uy/camarasycomisiones/representantes/comisiones/'+l.acts[i].u+'" target="_blank">'+l.acts[i].c+'</a></div>';
+    html+='</div>';
+  }
+  html+='<div class="psec"><div class="psec-title">Asuntos relacionados a sus temáticas</div>';
+  if(ar.length){
+    for(var i=0;i<ar.length;i++) html+='<div class="asunto-rel"><div style="flex:1"><div style="font-size:13px;font-weight:700;margin-bottom:5px">'+ar[i].ti+'</div><div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center"><span style="font-size:11px;color:#6b6b66">'+ar[i].co+'</span>'+chipE(ar[i].es)+ar[i].temas.map(tag).join('')+'</div></div><a class="link-ext" href="https://parlamento.gub.uy/camarasycomisiones/representantes/comisiones/'+ar[i].ci+'" target="_blank" style="margin-left:8px;flex-shrink:0">Ver →</a></div>';
+  }else html+='<p class="empty">Sin asuntos relacionados</p>';
+  html+='</div>';
+  html+='<div class="psec"><div class="psec-title">Legislaturas anteriores</div><div style="display:flex;flex-wrap:wrap;gap:7px">';
+  for(var i=0;i<l.legs.length;i++) html+='<span class="chip" style="background:#f5f4f0;color:#6b6b66;border:1px solid #e0ddd4">'+l.legs[i]+'</span>';
+  html+='</div></div>';
+  html+='<div class="psec"><div class="psec-title">Más información en el Parlamento</div><div class="pflinks">';
+  html+='<a class="plbtn" href="https://parlamento.gub.uy/camarasycomisiones/legisladores/'+l.id+'/iniciativas-legislador?Fechadesde=2025-02-15&Fechahasta=2030-02-14" target="_blank">Proyectos presentados</a>';
+  html+='<a class="plbtn" href="https://parlamento.gub.uy/camarasycomisiones/legisladores/'+l.id+'/pedidosInf-legislador?Fechadesde=2025-02-15&Fechahasta=2030-02-14" target="_blank">Pedidos de informes</a>';
+  html+='<a class="plbtn" href="https://parlamento.gub.uy/camarasycomisiones/legisladores/'+l.id+'/asistenciaplenario?Fecha_desde=2025-02-15&Fecha_hasta=2030-02-14" target="_blank">Asistencia al plenario</a>';
+  html+='<a class="plbtn" href="https://parlamento.gub.uy/camarasycomisiones/legisladores/'+l.id+'/asistencia-a-comisiones?Fchdesde=2025-02-15&Fchhasta=2030-02-14" target="_blank">Asistencia a comisiones</a>';
+  html+='<a class="plbtn" href="https://parlamento.gub.uy/camarasycomisiones/legisladores/'+l.id+'" target="_blank">Despacho virtual ↗</a>';
+  html+='</div></div></div>';
+  window.scrollTo(0,0);
+  document.getElementById('leg-list').style.display='none';
+  var pv=document.getElementById('perfil-view');
+  pv.style.display='block';
+  pv.innerHTML=html;
+}
+function cerrarPerfil(){document.getElementById('leg-list').style.display='block';document.getElementById('perfil-view').style.display='none';}
+
+// ── TRANSPARENCIA ──
+function renderTransp(){
+  function card(item,cls,bc,lbl){
+    return '<div class="transp-card" style="border-left:4px solid '+bc+'"><span class="transp-camara '+cls+'">'+lbl+'</span><div class="transp-name">'+item.n+'</div><div class="transp-desc">'+item.d+'</div><a class="transp-link" href="'+item.u+'" target="_blank">Acceder →</a></div>';
+  }
+  var rep='';for(var i=0;i<TRANSP_REP.length;i++) rep+=card(TRANSP_REP[i],'tc-rep','#003087','Representantes');
+  var sen='';for(var i=0;i<TRANSP_SEN.length;i++) sen+=card(TRANSP_SEN[i],'tc-sen','#5F5E5A','Senadores');
+  var dat='';for(var i=0;i<TRANSP_DAT.length;i++) dat+=card(TRANSP_DAT[i],'tc-dat','#0F6E56','Datos Abiertos');
+  document.getElementById('t-rep').innerHTML=rep;
+  document.getElementById('t-sen').innerHTML=sen;
+  document.getElementById('t-dat').innerHTML=dat;
+}
+
+// ── BARRAS POR PARTIDO ──
+function renderBars(){
+  var html='';
+  for(var i=0;i<PARTIDOS.length;i++){
+    var p=PARTIDOS[i];
+    var pct=Math.round(p.t/129*100);
+    var fill;
+    if(p.c==='FA'){
+      fill='<div style="width:'+pct+'%;height:100%;display:flex;border-radius:4px;overflow:hidden"><div style="flex:1;background:#E53935"></div><div style="flex:1;background:#ffffff;border-top:1px solid #ddd;border-bottom:1px solid #ddd"></div><div style="flex:1;background:#1565C0"></div></div>';
+    }else{
+      fill='<div style="width:'+pct+'%;height:100%;background:'+p.c+';border-radius:4px"></div>';
+    }
+    html+='<div class="pbar-row"><span class="pbar-name">'+p.n+'</span><div class="pbar-bg">'+fill+'</div><span class="pbar-val">'+p.t+'</span></div>';
+  }
+  document.getElementById('pbars').innerHTML=html;
+}
+
+// ── ACTIVIDAD EN VIVO ──
+// Datos embebidos al momento de generar el archivo (24/04/2026)
+// El botón Actualizar intenta refrescar si hay conexión disponible
+var DATOS_EMBEBIDOS = {
+  'com-rep': [
+    {Fecha:'Lun, 27-04-2026 10:00',Comision:'PRESUNTAS IRREGULARIDADES EN COMPRA DEL INC DE LA ESTANCIA M. DOLORES.',Sala:'SALA 15 "DOCTORA ALBA ROBALLO"',Orden_del_dia:'Recibir: Hora 10.00 - Rematador Ruben Urchitano. Hora 11.30 - Intendente de Florida, Carlos Enciso Christiansen.'},
+    {Fecha:'Mar, 28-04-2026 11:00',Comision:'LEGISLACIÓN DEL TRABAJO Y SEGURIDAD SOCIAL',Sala:'SALA 7 "DR. DANIEL DIAZ MAYNARD"',Orden_del_dia:'Recibir autoridades del Ministerio de Trabajo y Seguridad Social'},
+    {Fecha:'Mié, 29-04-2026 10:00',Comision:'HACIENDA INTEG. CON TRANSPORTE',Sala:'SALA 17 "DOCTORA PAULINA LUISI"',Orden_del_dia:'MULTAS POR EXCESO DE VELOCIDAD. Modificación del artículo 26 bis de la Ley n.° 19824. (C/1810/2026. Rep. 540).'},
+    {Fecha:'Mié, 29-04-2026 14:00',Comision:'TRANSPORTE, COMUNICACIONES Y OBRAS PÚBLICAS',Sala:'SALA 17 "DOCTORA PAULINA LUISI"',Orden_del_dia:'1°.- PLAZO DE PRESCRIPCIÓN DE LAS SANCIONES POR INFRACCIONES DE TRÁNSITO. Modificación de la Ley N.° 19824. 2°.- Hora 15.00 - Recibir a la Asociación de Feriantes de Ciudad de Plata.'},
+    {Fecha:'Mié, 06-05-2026 10:40',Comision:'TURISMO',Sala:'SALA 8 "URUGUAY BRUM CANET"',Orden_del_dia:'Hora 10:40.- Recibir al señor Ministro de Turismo junto a autoridades del Ministerio.'}
+  ],
+  'com-sen': [
+    {Fecha:'Lun, 27-04-2026 10:00',Comision:'ESPECIAL DE SEGURIDAD PÚBLICA Y CONVIVENCIA',Sala:'Esc. DARDO ORTIZ',Orden_del_dia:'Informarse de los asuntos entrados. Planteo sobre incautación de precursores químicos en Argentina.'},
+    {Fecha:'Mar, 28-04-2026 15:00',Comision:'CONSTITUCIÓN Y LEGISLACIÓN',Sala:'MINISTROS',Orden_del_dia:'1) Asuntos entrados. 2) CÓDIGO DEL PROCESO PENAL. Reforma. Carpeta N° 522/2026. Recibir al Prosecretario de la Presidencia, doctor Jorge Díaz.'},
+    {Fecha:'Jue, 23-04-2026 11:00',Comision:'ESPECIAL DE DEPORTE Y JUVENTUD',Sala:'Esc. DARDO ORTIZ',Orden_del_dia:'1°) Informarse de los asuntos entrados. 2°) Asuntos a estudio.'},
+    {Fecha:'Jue, 23-04-2026 15:30',Comision:'ASUNTOS LABORALES Y SEGURIDAD SOCIAL',Sala:'Esc. DARDO ORTIZ',Orden_del_dia:'PROMOCIÓN DE TRABAJO INTEGRAL. Carpeta N° 516/2026. Hora 15.30 - Ministros de Economía y Trabajo. Hora 16.15 - PIT-CNT. Hora 16.45 - Confederación de Cámaras Empresariales.'}
+  ],
+  'ple-rep': [
+    {Fecha:'Mar, 28-04-2026 - 14:00',Ctc_Numero_1:'75'}
+  ],
+  'ple-sen': [],
+  'ag': []
+};
+var citaSeccion='com-rep';
+var FEEDS=[
+  {id:'com-rep', url:'https://parlamento.gub.uy/camarasycomisiones/representantes/comisiones/citaciones/json?page=0&_format=json', tipo:'com', camara:'CRR', link:'https://parlamento.gub.uy/camarasycomisiones/representantes/comisiones/citaciones'},
+  {id:'com-sen', url:'https://parlamento.gub.uy/camarasycomisiones/senadores/comisiones/citaciones/json?page=0&_format=json', tipo:'com', camara:'CSS', link:'https://parlamento.gub.uy/camarasycomisiones/senadores/comisiones/citaciones'},
+  {id:'ple-rep', url:'https://parlamento.gub.uy/camarasycomisiones/representantes/plenario/actividad/json?page&_format=json', tipo:'ple', camara:'CRR', link:'https://parlamento.gub.uy/camarasycomisiones/representantes/plenario/actividad'},
+  {id:'ple-sen', url:'https://parlamento.gub.uy/camarasycomisiones/senadores/plenario/actividad/json?page&_format=json', tipo:'ple', camara:'CSS', link:'https://parlamento.gub.uy/camarasycomisiones/senadores/plenario/actividad'},
+  {id:'ag', url:'https://parlamento.gub.uy/camarasycomisiones/asambleageneral/plenario/actividad/json?page&_format=json', tipo:'ag', camara:'Asamblea General', link:'https://parlamento.gub.uy/camarasycomisiones/asambleageneral/plenario/actividad'}
+];
+function citaTab(sec){
+  citaSeccion=sec;
+  ['com-rep','com-sen','ple-rep','ple-sen','ag'].forEach(function(s){
+    var div=document.getElementById('citas-'+s);
+    var btn=document.getElementById('btn-'+s);
+    if(div)div.style.display=s===sec?'block':'none';
+    if(btn)btn.classList.toggle('on',s===sec);
+  });
+}
+function mkCitRow(fecha,titulo,subtitulo,orden,link){
+  var ord=orden?orden.trim().replace(/&quot;/g,'"').slice(0,150)+(orden.trim().length>150?'...':''):'';
+  return '<div class="cit-row" style="flex-direction:column;align-items:flex-start">'
+    +'<div style="display:flex;align-items:flex-start;gap:10px;width:100%">'
+    +'<span style="font-size:11px;color:#003087;min-width:130px;flex-shrink:0;font-weight:700;padding-top:2px">'+fecha+'</span>'
+    +'<div style="flex:1"><div style="font-size:13px;font-weight:700">'+titulo+'</div>'
+    +(subtitulo?'<div style="font-size:11px;color:#6b6b66;margin-top:2px">'+subtitulo+'</div>':'')
+    +'</div>'
+    +(link?'<a class="link-ext" href="'+link+'" target="_blank" style="flex-shrink:0;margin-left:6px">Ver →</a>':'')
+    +'</div>'
+    +(ord?'<div class="cit-orden" style="margin-left:140px;margin-top:4px">'+ord+'</div>':'')
+    +'</div>';
+}
+function pintarFeed(feed, data){
+  var divId='citas-'+feed.id;
+  var html='';
+  if(!data||!data.length){
+    html='<p class="empty">Sin actividad programada próximamente.</p>'
+      +'<a class="link-ext" style="display:inline-block;margin-top:6px" href="'+feed.link+'" target="_blank">Ver agenda en parlamento.gub.uy →</a>';
+  } else {
+    html=data.slice(0,10).map(function(c){
+      if(feed.tipo==='com'){
+        var sala=c.Sala?c.Sala.trim().replace(/&quot;/g,'"'):'';
+        return mkCitRow(c.Fecha.trim(),c.Comision.trim(),sala,c.Orden_del_dia,'');
+      } else {
+        var num=c.Ctc_Numero_1||c.Citacion||'';
+        num=String(num).replace(/<[^>]+>/g,'');
+        return mkCitRow(c.Fecha,'Sesión de '+feed.camara,'Citación N° '+num,'',feed.link);
+      }
+    }).join('');
+  }
+  document.getElementById(divId).innerHTML=html;
+}
+function renderCitas(){
+  // 1. Mostrar datos embebidos de inmediato (siempre funciona)
+  FEEDS.forEach(function(feed){
+    var datos=DATOS_EMBEBIDOS[feed.id]||[];
+    pintarFeed(feed, datos);
+  });
+  var el=document.getElementById('citas-ts');
+  if(el)el.innerHTML='<span style="color:#BA7517;font-weight:600">⚠ Datos al 24/04/2026</span> · <button onclick="actualizarCitas()" style="font-size:11px;color:#003087;background:#E6F1FB;border:1px solid #003087;border-radius:5px;padding:2px 8px;cursor:pointer;font-weight:700">↻ Actualizar en vivo</button>';
+}
+function actualizarCitas(){
+  var el=document.getElementById('citas-ts');
+  if(el)el.textContent='Actualizando...';
+  var ok=0, total=FEEDS.length;
+  FEEDS.forEach(function(feed){
+    fetch(feed.url)
+      .then(function(r){return r.json();})
+      .then(function(data){
+        pintarFeed(feed, data);
+        ok++;
+        if(ok===total){
+          var ts=new Date().toLocaleString('es-UY',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+          if(el)el.textContent='Actualizado en vivo: '+ts;
+        }
+      })
+      .catch(function(){
+        ok++;
+        if(ok===total && el)el.innerHTML='<span style="color:#993C1D">No fue posible actualizar (CORS/conexión)</span> · <a class="link-ext" href="https://parlamento.gub.uy" target="_blank">Ver parlamento.gub.uy →</a>';
+      });
+  });
+}
+
+// ── ORG ADMINISTRATIVA ──
+function orgTab(sec){
+  ['crr','css','ag','ca'].forEach(function(s){
+    var div=document.getElementById('org-'+s);
+    var btn=document.getElementById('org-btn-'+s);
+    if(div)div.style.display=s===sec?'block':'none';
+    if(btn)btn.classList.toggle('on',s===sec);
+  });
+}
+// ── INIT ──
+mkEtiq('etiq-ini','onEI');
+mkEtiq('etiq-com','onEC');
+mkEtiq('etiq-asu','onEA');
+renderBars();
+renderCitas();
+filtrarLeg();
+renderCom();
+filtrarAsu();
+renderTransp();
+</script>
+</body>
+</html>
